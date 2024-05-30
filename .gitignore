@@ -1,3 +1,5 @@
 # Installed Packages
-package-lock.json
 node_modules
+
+# Secret Information
+.env
