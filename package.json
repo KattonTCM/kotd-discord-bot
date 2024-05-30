@@ -1,0 +1,15 @@
+{
+  "name": "stinky-bot",
+  "version": "1.0.0",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "Katton & DeathEel",
+  "license": "ISC",
+  "description": "A stinky discord bot. Host to a potential tamagotchi game.",
+  "dependencies": {
+    "discord.js": "^14.15.2"
+  }
+}
