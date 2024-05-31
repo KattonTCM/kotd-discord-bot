@@ -2,7 +2,7 @@
 __pycache__
 
 # TOKEN Information
-.env
+#.env
 
 # Logging
 *.log
