@@ -5,8 +5,6 @@ import settings
 # Some Variables
 intents = discord.Intents.all()
 
-# Helper Functions
-
 class StinkyBot(commands.Bot):
     def __init__(self):
         # Initialize commands.Bot stuff
