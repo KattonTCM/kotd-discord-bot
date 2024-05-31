@@ -1,5 +1,8 @@
-# Installed Packages
-node_modules
+# Misc
+__pycache__
 
-# Secret Information
+# TOKEN Information
 .env
+
+# Logging
+*.log
