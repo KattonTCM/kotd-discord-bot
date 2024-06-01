@@ -5,4 +5,5 @@ __pycache__
 #.env
 
 # Logging
+logs
 *.log

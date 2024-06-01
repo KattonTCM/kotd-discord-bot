@@ -1,6 +1,9 @@
 import discord
 from discord.ext import commands
+
 import settings
+
+logger = settings.logging.getLogger("bot")
 
 # Some Variables
 intents = discord.Intents.all()
@@ -18,9 +21,7 @@ class StinkyBot(commands.Bot):
         """
         Prints some statements when the bot goes online.
         """
-        print('Logged in as...')
-        print(f'Username: {self.user.name}')
-        print(f'ID: {self.user.id}')
+        logger.info(f"Logged in as...\nUser: {self.user.name}\nID: {self.user.id}")
         print('------')
     
     async def close(self):
@@ -28,7 +29,7 @@ class StinkyBot(commands.Bot):
         await self.session.close()
 
     def run(self):
-        super().run(self.token)
+        super().run(self.token,root_logger=True)
 
 if __name__ == '__main__':
     bot = StinkyBot()
