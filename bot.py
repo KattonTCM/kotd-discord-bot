@@ -2,6 +2,8 @@ import discord
 from discord import app_commands
 from discord.ext import commands
 
+import os
+
 import settings
 logger = settings.logging.getLogger("bot")
 
@@ -29,29 +31,51 @@ class StinkyBot(commands.Bot):
         print('------')
     
     async def setup_hook(self) -> None:
-        # Load all extensions
-        for extension in INIT_EXTENSIONS:
+        # Load all cogs
+        for filename in os.listdir("./cogs"):
             try:
-                await self.load_extension(extension)
+                if filename.endswith(".py"):
+                    await self.load_extension(f"cogs.{filename[:-3]}")
+                    logger.info(f"Successfully loaded {filename}")
             except Exception as e:
-                print(f'Failed to load extension: {extension}\n {type(e).__name__}: {e}')
+                print(f'Failed to load extension: {filename}\n {type(e).__name__}: {e}')
         
         await self.tree.sync()
-      
+
     async def on_message(self, message):
         if message.author.bot:
             return
         await self.process_commands(message)
         ctx = await self.get_context(message)
-
+    
     async def close(self):
         await super().close()
         await self.session.close()
 
     def run(self):
         super().run(self.token,root_logger=True)
-        
+
+bot = StinkyBot()
+
+@bot.command()
+async def reload(ctx):
+    author_id = int(ctx.message.author.id)
+    guild = discord.Object(id=ctx.guild.id)
+    if(author_id != settings.KAT_ID & author_id != settings.EEL_ID):
+        await ctx.send(f"Sync Failed: Not the owner of the Bot")
+        return
+    reply = await ctx.send(f'Attempting to reload all commands for {ctx.guild.name}.')
+    
+    for filename in os.listdir("./cogs"):
+        try:
+            if filename.endswith(".py"):
+                await bot.reload_extension(f"cogs.{filename[:-3]}")
+                logger.info(f"Successfully reloaded {filename} for {ctx.guild.name}")
+        except Exception as e:
+            print(f'Failed to reload extension for {ctx.guild.name}: {filename}\n {type(e).__name__}: {e}')
+
+    await bot.tree.sync(guild=guild)
+    await reply.edit(content=f"Sucessfully reloaded all commands for {ctx.guild.name}.")
 
 if __name__ == '__main__':
-    bot = StinkyBot()
     bot.run()

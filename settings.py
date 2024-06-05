@@ -1,3 +1,4 @@
+import discord
 import os
 import logging
 from logging.config import dictConfig
@@ -7,6 +8,9 @@ from dotenv import load_dotenv
 load_dotenv(".env")
 BOT_ID = os.getenv("BOT_ID")
 TOKEN = os.getenv("DISCORD_TOKEN")
+KAT_ID = 223227287309516801
+EEL_ID = 419350363468988419
+
 
 # Setting up logging.
 LOGGING_CONFIG = {
