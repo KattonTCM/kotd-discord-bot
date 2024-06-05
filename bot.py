@@ -12,6 +12,8 @@ INIT_EXTENSIONS = [
     "cogs.test",
 ]
 
+bot = commands.Bot(command_prefix="!",intents=intents)
+
 class StinkyBot(commands.Bot):
     def __init__(self):
         # Initialize commands.Bot stuff
@@ -27,13 +29,17 @@ class StinkyBot(commands.Bot):
         """
         logger.info(f"\nLogged in as...\nUser: {self.user.name}\nID: {self.user.id}")
         print('------')
+    
+    async def setup_hook(self) -> None:
         # Load all extensions
         for extension in INIT_EXTENSIONS:
             try:
                 await self.load_extension(extension)
             except Exception as e:
                 print(f'Failed to load extension: {extension}\n {type(e).__name__}: {e}')
-    
+        
+        await self.tree.sync()
+      
     async def on_message(self, message):
         if message.author.bot:
             return

@@ -7,7 +7,7 @@ class Test(commands.Cog):
         self.bot = bot
     
 
-    @bot.tree.command(name="echo",description="echoes back a message")
+    @app_commands.command(name="echo",description="echoes back a message")
     async def echo(self, interaction: discord.Interaction, message:str):
         await interaction.channel.send(message)
         await interaction.response.send_message("Echoed successfully", ephemeral=True)
