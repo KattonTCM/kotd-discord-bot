@@ -14,4 +14,4 @@ Discord bot to host a goofy silly tamagotchi.
 
 # Project Logs
 ### June 5th, 2024
-Kat: Updated some functions. Might honestly just remove the concept of a class derived from the Bot.comamnds() class
+Kat: Updated some functions. ~~Might honestly just remove the concept of a class derived from the Bot.comamnds() class~~ Command tree now successfuly syncs. Holy shit.

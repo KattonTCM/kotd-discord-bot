@@ -12,8 +12,6 @@ INIT_EXTENSIONS = [
     "cogs.test",
 ]
 
-bot = commands.Bot(command_prefix="!",intents=intents)
-
 class StinkyBot(commands.Bot):
     def __init__(self):
         # Initialize commands.Bot stuff
@@ -43,7 +41,6 @@ class StinkyBot(commands.Bot):
     async def on_message(self, message):
         if message.author.bot:
             return
-        print(f"Message recieved: {message.author.name}")
         await self.process_commands(message)
         ctx = await self.get_context(message)
 
