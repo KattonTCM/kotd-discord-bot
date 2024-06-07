@@ -115,7 +115,7 @@ class KOTD(commands.Cog):
                 
                 hp = "" if row[8] is None else row[8]
 
-                field_value = f"""[{row[3]} ({row[4]})]({comment_link}): {row[2]}s {row[6]} {row[8]} {row[5]} {row[7]}"""
+                field_value = f"""[{row[3]} ({row[4]})]({comment_link}): {row[2]}s {row[6]} {row[8]}\n{row[5]} {row[7]}"""
                 field_value = field_value.replace("None","")
                 
                 if "-" in str(hp) or hp == 0:
@@ -161,6 +161,9 @@ KOTD SCRIPTS
 
 # EFFECT: Returns a submission id from reddit link
 def convert_link_to_id(reddit_link:str):
+    if reddit_link == None:
+        return reddit_link
+
     if "reddit" in reddit_link:
         reddit_link = reddit_link.split("/")
         return reddit_link[6]
