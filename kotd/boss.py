@@ -46,7 +46,8 @@ class Boss:
         for comment in submission.comments.list():
             # Only process comments made by the bot
             if comment.is_submitter:
-                comment_info = (self.bossid, comment.id, comment.parent_id, comment.body)
+                user, flair, time = get_User(self.reddit, comment.parent_id)
+                comment_info = (self.bossid, comment.id, comment.parent_id, comment.body, user, flair, time)
                 self.botcomments.append(comment_info)
         print(f"Finished retrieving raw bot comments from {self.bossid}.")
 
@@ -57,11 +58,15 @@ class Boss:
                         boss_id       TEXT,
                         comment_id    TEXT UNIQUE, 
                         parent_id     TEXT, 
-                        body          TEXT)""")
+                        body          TEXT,
+                        user          INT,
+                        flair         TEXT,
+                        unix          INT
+                        )""")
         
         # Add all botcomments to the db
         for reply in self.botcomments:
-            self.cursor.execute(f"""INSERT OR IGNORE INTO raw_bot_comments VALUES("{reply[0]}","{reply[1]}","{reply[2]}","{reply[3]}")""")
+            self.cursor.execute(f"""INSERT OR IGNORE INTO raw_bot_comments VALUES("{reply[0]}","{reply[1]}","{reply[2]}","{reply[3]}","{reply[4]}","{reply[5]}","{reply[6]}")""")
 
         self.db.commit()
         print(f"Finished exporting raw bot comments of {self.bossid}.")
@@ -95,14 +100,14 @@ class Boss:
                             weaken              REAL,
                             boss_hp_left        REAL,
                             unix                INT,
-                            bossid              TEXT,
-                            commentid           TEXT UNIQUE
+                            boss_id             TEXT,
+                            comment_id          TEXT UNIQUE
                             )""")
         
         # Adds all bot attack summaries to db
         for attack_comment in attacks.get_attacks_from_raw(self.bossid):
             attack = attacks.get_attack(self.reddit, attack_comment)
-            print(f"Working on {attack["commentid"]}. . .")
+            print(f"Working on {attack["comment_id"]}. . .")
             keys = ", ".join(attack.keys())
             placeholders = ':'+', :'.join(attack.keys())
             query = f"""INSERT OR IGNORE INTO attack_data ({keys}) VALUES ({placeholders})"""
@@ -125,3 +130,29 @@ def get_Bosses(reddit:praw.Reddit,limit=10, alive=True)->list:
             bosses.append(boss.id)
     print(f"Found {len(bosses)} Bosses.")
     return bosses
+
+# Grabs user, flair, and time sent of the comment
+def get_User(reddit:praw.Reddit, commentid):
+    comment = reddit.comment(id=commentid)
+    
+    # Grabs the comment's author
+    user = comment.author
+    if user != None:
+        user = str(user).replace("Redditor(name='","").replace("')","")
+    else:
+        user = "[deleted]"
+    
+    # Grabs a user's team based on reddit flair
+    flair = comment.author_flair_text
+    try:
+        for team in ['Troll','Demon','Dragon','Kobold','Gnome','Undead','Plant','Slime']:
+            if (team in flair):
+                flair = team
+                break
+    except:
+        flair = "[deleted]"
+
+    time = comment.created_utc
+
+    # Returns tuple of (author, team, time_sent)
+    return user, flair, time

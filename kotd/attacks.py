@@ -26,33 +26,6 @@ def get_attacks_from_raw(bossid):
         print(f"ERROR: get_attacks failed.")
     db.close()
     return attacks_list
-
-# Grabs user, flair, and time sent of the comment
-def get_User(reddit:praw.Reddit, commentid):
-    comment = reddit.comment(id=commentid)
-    
-    # Grabs the comment's author
-    user = comment.author
-    if user != None:
-        user = str(user).replace("Redditor(name='","").replace("')","")
-    else:
-        user = "[deleted]"
-    
-    # Grabs a user's team based on reddit flair
-    flair = comment.author_flair_text
-    try:
-        for team in ['Troll','Demon','Dragon','Kobold','Gnome','Undead','Plant','Slime']:
-            if (team in flair):
-                flair = team
-                break
-    except:
-        flair = "[deleted]"
-    
-    # Gets time when comment was sent
-    time = comment.created_utc
-
-    # Returns tuple of (author, team, time_sent)
-    return user, flair, time
     
 # Cleans up attack body into a nice list of data
 def clean_attack_body(body):
@@ -121,8 +94,7 @@ def extract_by_index(data:list, subdata:list, index:list):
 # Cleans all the attack data into a nice dictionary
 def get_attack(reddit:praw.Reddit, raw_comment:tuple):
     # Unpacks the Tuple & Grabs Parent Information
-    bossid, commentid, parentid, body = raw_comment
-    user, flair, time = get_User(reddit,parentid)
+    bossid, commentid, parentid, body, user, flair, time = raw_comment
 
     # Processing the attack data
     attack = clean_attack_body(body)
@@ -154,8 +126,8 @@ def get_attack(reddit:praw.Reddit, raw_comment:tuple):
         "weaken": extract_by_index(attack,['🦾'],[1]),
         "boss_hp_left": extract_by_index(attack,["HPLeft"],[0]),
         "unix": time,
-        "bossid": bossid,
-        "commentid": commentid,
+        "boss_id": bossid,
+        "comment_id": commentid,
     }
 
     # Extracting special data from the attack and adding it to the data dictionary.

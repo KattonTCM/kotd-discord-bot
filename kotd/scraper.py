@@ -4,6 +4,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 import boss
+import raidtimes
 
 def main():
     # Logs into Reddit using credentials from reddit.env
@@ -24,9 +25,15 @@ def main():
 
     # Run any additional scripts
 
-    for post in boss.get_Bosses(reddit, 50, False):
-        b = boss.Boss(reddit, post)
-        b.export_cleanedAttacks()
+
+    for bossid in boss.get_Bosses(reddit, 50, False):
+        guy = boss.Boss(reddit, bossid)
+        guy.export_rawBotComments()
+        guy.export_cleanedAttacks()
+
+        times = raidtimes.get_replies_in_range(reddit,bossid,30)
+        raidtimes.export_raid_times(times)
+
 
 
     # Exits program.
