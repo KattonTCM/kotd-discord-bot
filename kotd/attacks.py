@@ -70,7 +70,7 @@ def clean_attack_body(body):
     body = body.replace("ranged","range")
 
     # Formats into a list to work through
-    body = body[body.find("damage breakdown"):body.find(" HP Left")]
+    body = body[body.find("damage breakdown"):body.find(" HPLeft")]
     body = body.replace("\n","").replace(":-","").replace("**","").replace("+","").replace("damage","|").split("|")
     attacks = []
     [attacks.append(line) for line in body if ((line != '') & (line != '\u200e'))]
