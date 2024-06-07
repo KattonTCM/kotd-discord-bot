@@ -12,6 +12,15 @@ import asyncio
 import re
 import logging
 
+import settings
+
+def is_bot_owner(interaction:discord.Interation):
+    userid = int(interaction.user.id)
+    if userid == settings.KAT_ID or userid == settings.EEL_ID:
+        return True
+    return False
+
+
 class MyGroup(apc.Group):
         ...
 
@@ -34,6 +43,7 @@ class KOTD(commands.Cog):
 
     # EFFECT: Updates the database (raw_bot_comments, attack_data)
     @kotd.command(name="update_database", description="Push kotd bot comments into local db.")
+    @apc.check(is_bot_owner())
     @apc.describe(num_bosses="number of recent bosses to retrieve",boss_id="id of boss")
     async def update_boss(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
         boss_id = convert_link_to_id(boss_id)
