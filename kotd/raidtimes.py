@@ -61,31 +61,37 @@ def format_raid_times(fetched_times:list):
         weap_name, weap_dmg = attacks.return_weapon(body)
         attk_type = attacks.extract_by_index(body,["xp"],0)
         total_dmg = attacks.extract_by_index(body,["total"],[0])
+        hp_left = attacks.extract_by_index(body,["BossHP"],[0])
 
-        formatted_times.append((bossid,commentid,time,user,flair,attk_type,total_dmg,weap_name))
+        formatted_times.append((bossid,commentid,time,user,flair,attk_type,total_dmg,weap_name,hp_left))
             
     return formatted_times
 
 # Exports raidtimes to sqlite
-def export_raid_times(fetched_times:list):
+def export_raid_times(formatted_times:list):
     print(f"Exporting raidtimes to {kotd_db}. . .")
-    try:
-        cursor.execute("""CREATE TABLE IF NOT EXISTS raid_times(
-                            boss_id         TEXT,
-                            comment_id      TEXT UNIQUE, 
-                            time            TEXT, 
-                            user            TEXT,
-                            flair           TEXT,
-                            attk_type       TEXT,
-                            total_dmg       REAL,
-                            weap_name       TEXT
-                            )""")
-        
-        times = format_raid_times(fetched_times)
-        for attack in times:
-            cursor.execute(f"""INSERT OR IGNORE INTO raid_times VALUES("{attack[0]}","{attack[1]}","{attack[2]}","{attack[3]}","{attack[4]}","{attack[5]}","{attack[6]}","{attack[7]}")""")
-        
-        db.commit()
-        print(f"Finished exporting raidtimes to {kotd_db}.")
-    except:
-        print(f"ERROR: Could not export raidtimes to database.")
+    #try:
+    cursor.execute("""CREATE TABLE IF NOT EXISTS raid_times(
+                        boss_id         TEXT,
+                        comment_id      TEXT UNIQUE, 
+                        time            TEXT, 
+                        user            TEXT,
+                        flair           TEXT,
+                        attk_type       TEXT,
+                        total_dmg       REAL,
+                        weap_name       TEXT,
+                        boss_hp_left    REAL
+                        )""")
+    
+    for attack in formatted_times:
+        cursor.execute(f"""INSERT OR IGNORE INTO raid_times VALUES("{attack[0]}","{attack[1]}","{attack[2]}","{attack[3]}","{attack[4]}","{attack[5]}","{attack[6]}","{attack[7]}","{attack[8]}")""")
+    
+    db.commit()
+    print(f"Finished exporting raidtimes to {kotd_db}.")
+    #except:
+    #    print(f"ERROR: Could not export raidtimes to database.")
+
+# Returns raidtimes as a list
+def return_raid_times(boss_id):
+    cursor.execute(f"""SELECT * FROM raid_times WHERE boss_id = "{boss_id}" """)
+    return cursor.fetchall()

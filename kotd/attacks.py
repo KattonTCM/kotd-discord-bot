@@ -124,7 +124,7 @@ def get_attack(reddit:praw.Reddit, raw_comment:tuple):
         "bloodlust_bool": None,
         "parry": extract_by_index(attack,['⚠️'],[1]),
         "weaken": extract_by_index(attack,['🦾'],[1]),
-        "boss_hp_left": extract_by_index(attack,["HPLeft"],[0]),
+        "boss_hp_left": extract_by_index(attack,["BossHP"],[0]),
         "unix": time,
         "boss_id": bossid,
         "comment_id": commentid,

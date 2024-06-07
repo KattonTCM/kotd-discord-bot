@@ -10,10 +10,6 @@ logger = settings.logging.getLogger("bot")
 # Some Variables
 intents = discord.Intents.all()
 
-INIT_EXTENSIONS = [
-    "cogs.test",
-]
-
 class StinkyBot(commands.Bot):
     def __init__(self):
         # Initialize commands.Bot stuff
@@ -72,7 +68,7 @@ async def reload(ctx):
                 await bot.reload_extension(f"cogs.{filename[:-3]}")
                 logger.info(f"Successfully reloaded {filename} for {ctx.guild.name}")
         except Exception as e:
-            print(f'Failed to reload extension for {ctx.guild.name}: {filename}\n {type(e).__name__}: {e}')
+            print(f'Failed to reload extension for {ctx.guild.name}: {filename}\n{type(e).__name__}: {e}')
 
     await bot.tree.sync(guild=guild)
     await reply.edit(content=f"Sucessfully reloaded all commands for {ctx.guild.name}.")

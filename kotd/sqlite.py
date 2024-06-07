@@ -13,6 +13,8 @@ def displayTable(cursor,table):
     for row in data:
         print(row)
 
-displayTable(cursor,"raw_bot_comments")
+displayTable(cursor,"""raw_bot_comments WHERE user = "CottonTCM" """)
 print("\n")
-displayTable(cursor,"attack_data")
+displayTable(cursor,"""attack_data WHERE user = "CottonTCM" """)
+print("\n")
+displayTable(cursor,"""raid_times WHERE boss_id = "1d9sc3b" """)
