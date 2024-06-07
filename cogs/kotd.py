@@ -223,9 +223,11 @@ async def get_User(reddit:asyncpraw.Reddit, commentid:str):
 def boss_in_db(database, bossid:str, table:str):
     db = sqlite3.connect(database)
     cursor = db.cursor()
-
-    cursor.execute(f""" SELECT COUNT(*) FROM {table} WHERE boss_id = '{bossid}' """)
-    in_db = bool(cursor.fetchone()[0])
+    try:
+        cursor.execute(f""" SELECT COUNT(*) FROM {table} WHERE boss_id = '{bossid}' """)
+        in_db = bool(cursor.fetchone()[0])
+    except:
+        return False
     db.close()
     return in_db
 
