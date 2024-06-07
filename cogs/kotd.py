@@ -155,3 +155,18 @@ def export_rawBotComments(botcomments:list):
         logging.info(f"ERROR: failed to export raw comments\n{type(e).__name__}: {e}")
         db.close()
         return 1
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
