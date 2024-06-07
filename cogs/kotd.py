@@ -19,20 +19,31 @@ class KOTD(commands.Cog):
     def __init__(self, bot: commands.Bot, reddit:asyncpraw.Reddit):
         self.bot = bot
         self.reddit = reddit
+        script_dir = os.path.abspath(os.path.dirname(__file__))
+        self.database = os.path.join(script_dir, "kotd.db")
+        self.teams_color = {'Troll':3619903,
+                  'Demon':12592402,
+                  'Dragon':15277667,
+                  'Kobold':13943198,
+                  'Gnome':33410,
+                  'Undead':12294596,
+                  'Plant':6881024,
+                  'Slime':14021335}
 
-    def __del__(self):
-         self.db.close()
+    kotd = MyGroup(name='kotd',description='A set of commands regarding kotd.')
 
-    database = MyGroup(name='database',description='A set of commands to deal with the database.')
-    @database.command(name="update_raw", description="Push raw kotd bot comments into local db.")
+    # EFFECT: Updates the database (raw_bot_comments, attack_data)
+    @kotd.command(name="update_database", description="Push kotd bot comments into local db.")
     @apc.describe(num_bosses="number of recent bosses to retrieve",boss_id="id of boss")
-
-    async def update_raw(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
+    async def update_boss(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
+        boss_id = convert_link_to_id(boss_id)
         # Update only 1 boss
         if(boss_id != None and num_bosses == 1):
             await interaction.response.send_message(f"Grabbing Boss. . .\nThis may take a minute. . .")
             comments = await get_raw_botComments(self.reddit, boss_id)
-            msg = export_rawBotComments(comments)
+            msg = export_rawBotComments(self.database, comments)
+            export_attacks(self.database, boss_id)
+
             if not silent:
                     if msg:
                         await interaction.channel.send(f"Error in exporting {boss_id} to database.")
@@ -46,7 +57,8 @@ class KOTD(commands.Cog):
             bosses = await get_bosses(self.reddit, num_bosses, False)
             for boss in bosses:
                 comments = await get_raw_botComments(self.reddit, boss)
-                msg = export_rawBotComments(comments)
+                msg = export_rawBotComments(self.database, comments)
+                export_attacks(self.database, boss)
                 if not silent:
                     if msg:
                         await interaction.channel.send(f"Error in exporting {boss} to database.")
@@ -54,7 +66,75 @@ class KOTD(commands.Cog):
                         await interaction.channel.send(f"Successfully exported {boss} to database.")
                         logging.info(f"Committed {boss} to database.")
         
-        await interaction.channel.send(f"Done updating raw comments.")
+        await interaction.channel.send(f"Done updating.")
+
+    # EFFECT: Returns raidtimes embed.
+    @kotd.command(name="raidtimes", description="Discord, not stackblitz, edition.")
+    @apc.describe(boss_id="ID of boss to lookup.",range="seconds away from the kill time")
+    async def raidtimes(self, interaction:discord.Interaction, boss_id:str, range:int=15):
+        await interaction.response.send_message("Fetching raidtimes. . .\nGive me a moment. . .")
+        boss_id = convert_link_to_id(boss_id)
+        # Returns if the boss is alive.
+        alive = await check_alive(self.reddit, boss_id)
+        if(alive != 0):
+            return
+
+        #Checks if the boss exists in the database yet.
+        in_db = boss_in_db(self.database, boss_id)
+        if not in_db:
+            try:
+                comments = await get_raw_botComments(self.reddit, boss_id,200)
+                export_rawBotComments(self.database, comments)
+                export_attacks(self.database, boss_id)
+
+            except Exception as e:
+                logging.error(f"ERROR: failed to add boss data to db\n{type(e).__name__}: {e}")
+        
+        # Creates raidtimes
+        times = format_raid_times(get_replies_in_range(self.database,boss_id,range))
+        export_raid_times(self.database, times)
+
+        # Fetches from database (sorted)
+        db = sqlite3.connect(self.database)
+        cursor = db.cursor()
+        cursor.execute(f"""SELECT * FROM raid_times WHERE boss_id = "{boss_id}" """)
+        times = cursor.fetchall()
+        db.close()
+
+        # attempt to send raidtimes
+        try:
+            raid_times = discord.Embed(title=f"Raidtimes for {boss_id}")
+            raid_times.set_author(name=f"Raidtimes for {boss_id}",
+                                  url="https://reddit.com/r/KickOpenTheDoor/comments/{boss_id}")
+            
+            kill_user = ""
+            kill_team = ""
+            # Adds timestamps for each person on raidtimes
+            for row in times:
+                comment_link = f"https://reddit.com/r/kickopenthedoor/comments/{row[0]}/comment/{row[1][3:]}"
+                
+                hp = "" if row[8] is None else row[8]
+
+                field_value = f"""[{row[3]} ({row[4]})]({comment_link}): {row[2]}s {row[6]} {row[8]} {row[5]} {row[7]}"""
+                field_value = field_value.replace("None","")
+                
+                if "-" in str(hp) or hp == 0:
+                    kill_user = f"{row[3]} ({row[4]})"
+                    kill_team = row[4]
+
+                raid_times.add_field(name='',
+                                     value=field_value,
+                                     inline=False)
+            
+            raid_times.title = kill_user
+            kill_team = self.teams_color[kill_team] if kill_team in self.teams_color.keys() else self.teams_color["Troll"]
+            raid_times.color = kill_team
+            
+            await interaction.channel.send(embed=raid_times)
+
+        except Exception as e:
+            logging.error(f"ERROR: failed to push raidtimes to discord\n{type(e).__name__}: {e}")
+
 
 async def setup(bot):
     # Reddit Variales
@@ -78,6 +158,15 @@ async def setup(bot):
 KOTD SCRIPTS
 
 ------------------------------------------------"""
+
+# EFFECT: Returns a submission id from reddit link
+def convert_link_to_id(reddit_link:str):
+    if "reddit" in reddit_link:
+        reddit_link = reddit_link.split("/")
+        return reddit_link[6]
+    else:
+        return reddit_link
+
 
 # EFFECT: Returns a list of bossids from r/kickopenthedoor
 async def get_bosses(reddit:asyncpraw.Reddit, limit:int, alive_bool=True):
@@ -121,17 +210,39 @@ async def get_User(reddit:asyncpraw.Reddit, commentid:str):
 
     return user, flair, time
 
+# EFFECT: Returns true if boss exists in raw_bot_comment table of database.
+def boss_in_db(database, bossid:str):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute(f""" SELECT COUNT(*) FROM raw_bot_comments WHERE boss_id = '{bossid}' """)
+    in_db = bool(cursor.fetchone()[0])
+    db.close()
+    return in_db
+
+# EFFECT: Returns list of unique boss_id in raw_bot_comment table of database
+def unique_bosses(database):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute(F"""SELECT DISTINCT boss_id FROM raw_bot_comments""")
+    bosses = cursor.fetchall()
+    db.close()
+    return bosses
+
 """ === Raw Comments ==="""
 
 # EFFECT: Returns a list of all raw comments formatted
 #         (bossid, comment_id, parent_id, body, user, flair, time)
-async def get_raw_botComments(reddit:asyncpraw.Reddit, bossid:str):
+async def get_raw_botComments(reddit:asyncpraw.Reddit, bossid:str, limit=None):
     logging.info(f"Retrieving raw comments from {bossid}. . .")
     botcomments = []
     # Grabbing submission comments
-    submission = await reddit.submission(id=bossid)
+    submission = await reddit.submission(id=bossid, fetch=False)
+    submission.comment_sort = "new"
+    await submission.load()
     comments = await submission.comments()
-    await comments.replace_more(limit=None)
+    await comments.replace_more(limit=limit)
     all_comments = await comments.list()
     
     for comment in all_comments:
@@ -146,13 +257,13 @@ async def get_raw_botComments(reddit:asyncpraw.Reddit, bossid:str):
     logging.info(f"Finished retrieving raw bot comments from {bossid}.")
     return botcomments
 
-# MODIFIES: database file (kotd.db)
+# MODIFIES: database file
 # EFFECT: Exports the formatted botcomments into the database.
-def export_rawBotComments(botcomments:list):
-    db = sqlite3.connect("kotd.db")
+def export_rawBotComments(database, botcomments:list):
+    db = sqlite3.connect(database)
     cursor = db.cursor()
 
-    logging.info(f"Exporting raw bot comments to database. . .")
+    logging.info(f"Exporting raw bot comments to {database}. . .")
     try:
         cursor.execute("""CREATE TABLE IF NOT EXISTS raw_bot_comments(
                         boss_id       TEXT,
@@ -166,11 +277,11 @@ def export_rawBotComments(botcomments:list):
         for reply in botcomments:
             cursor.execute(f"""INSERT OR IGNORE INTO raw_bot_comments VALUES("{reply[0]}","{reply[1]}","{reply[2]}","{reply[3]}","{reply[4]}","{reply[5]}","{reply[6]}")""")
         db.commit()
-        logging.info(f"Finished exporting raw bot comments to database.")
+        logging.info(f"Finished exporting raw bot comments to {database}.")
         db.close()
         return 0
     except Exception as e:
-        logging.info(f"ERROR: failed to export raw comments\n{type(e).__name__}: {e}")
+        logging.error(f"ERROR: failed to export raw comments\n{type(e).__name__}: {e}")
         db.close()
         return 1
 
@@ -178,17 +289,17 @@ def export_rawBotComments(botcomments:list):
 
 # REQUIRES: raw_bot_comments containing bossid stored in database
 # EFFECT: Returns list of attacks on specified bossid
-def get_attacks_from_raw(bossid:str):
+def get_attacks_from_raw(database, bossid:str):
     attacks_list = []
     logging.info(f"Fetching all attacks on {bossid} found in database. . .")
-    db = sqlite3.connect("kotd.db")
+    db = sqlite3.connect(database)
     cursor = db.cursor()
     try:
         cursor.execute(f"""SELECT * FROM raw_bot_comments WHERE (boss_id = "{bossid}" AND body LIKE "%Damage Breakdown%")""")
         attacks_list = cursor.fetchall()
-        print(f"Successfully fetched all attacks on {bossid} from database.")
+        logging.info(f"Successfully fetched all attacks on {bossid} from database.")
     except:
-        print(f"ERROR: get_attacks failed.")
+        logging.info(f"ERROR: get_attacks failed.")
     db.close()
     return attacks_list
 
@@ -205,7 +316,7 @@ def clean_attack_body(body:str):
     body = body.replace(" xp","_xp")
 
     # Replaces all variants of Magic
-    body = body.replace("magic_xp","mage_xp").replace("✨","🔮").replace("🪄","🔮")
+    body = body.replace("magic","mage").replace("✨","🔮").replace("🪄","🔮")
 
     # Replaces all variants of Ranged
     body = body.replace("ranged","range")
@@ -326,3 +437,154 @@ def get_attack(raw_comment:tuple):
     
     return data
 
+# MODIFIES: database file
+# EFFECT: Exports formatted attack comments into the database
+def export_attacks(database, bossid:str):
+    logging.info(f"Exporting cleaned attacks to {database}")
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    try:
+        cursor.execute("""CREATE TABLE IF NOT EXISTS attack_data(
+                                user                TEXT,
+                                flair               TEXT,
+                                total_dmg           REAL,
+                                baseroll            REAL,
+                                attack_type         TEXT,
+                                type_dmg            REAL,
+                                dmg_taken           REAL,
+                                gold                REAL,
+                                type_exp            REAL,
+                                con_exp             REAL,
+                                rp                  REAL,
+                                weap_name           TEXT,
+                                weap_dmg            REAL,
+                                element_dmg         REAL,
+                                strength_dmg        REAL,
+                                event               REAL,
+                                strike_bonus        REAL,
+                                crit_multiplier     REAL,
+                                new_player_bonus    REAL,
+                                kill_bool           INT,
+                                bloodlust_bool      INT,
+                                parry               REAL,
+                                weaken              REAL,
+                                boss_hp_left        REAL,
+                                unix                INT,
+                                boss_id             TEXT,
+                                comment_id          TEXT UNIQUE
+                                )""")
+
+        for comment in get_attacks_from_raw(database, bossid):
+            attack = get_attack(comment)
+            keys = ", ".join(attack.keys())
+            placeholders = ':'+', :'.join(attack.keys())
+            query = f"""INSERT OR IGNORE INTO attack_data ({keys}) VALUES ({placeholders})"""
+            cursor.execute(query,attack)
+            db.commit()
+        logging.info(f"Finished exporting cleaned attacks of {bossid}.")
+    except Exception as e:
+        logging.error(f"ERROR: Failed to export cleaned attacks of {bossid}.\n{type(e).__name__}: {e}")
+    
+    db.close()
+
+""" === Raidtimes === """
+
+# EFFECT: Returns whether a boss is currently alive or dead
+async def check_alive(reddit:asyncpraw.Reddit, bossid):
+    boss = await reddit.submission(id=bossid)
+    flair = boss.link_flair_text
+    if re.search("[0-9+]/[0-9]+", flair):
+        return 1
+    
+    elif "Boss executed" in flair or "Boss slain" in flair:
+        return 0
+    
+    return 1
+
+# REQUIRES: boss is dead and its raw comments are stored in the db
+# EFFECT: returns the kill time (in unix :))
+def find_kill_time(database, bossid:str):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+    try:
+        cursor.execute(f"""SELECT unix FROM attack_data WHERE (boss_id = "{bossid}" AND kill_bool = "1")""")
+        data = cursor.fetchone()[0]
+        db.close()
+        return data
+    except Exception as e:
+        db.close()
+        logging.error(f"ERROR: failed to find kill time\n{type(e).__name__}: {e}")
+        return None
+
+# EFFECT: Gets all the bot replies within range of kill time
+def get_replies_in_range(database, bossid:str, range:int):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+    try:
+        kill_time = find_kill_time(database,bossid)
+        if(kill_time != None):
+            start = kill_time - range
+            end = kill_time + range
+            cursor.execute(f"""SELECT * FROM raw_bot_comments 
+                            WHERE (boss_id = "{bossid}" AND unix >= "{start}" AND unix <= "{end}")
+                            ORDER BY comment_id ASC""")
+            data = cursor.fetchall()
+            db.close()
+            return data
+    except Exception as e:
+        logging.error(f"ERROR: failed to get get replies within range\n{type(e).__name__}: {e}")
+        db.close()
+
+# EFFECT: Formats replies within range into something parsable by sqlite
+def format_raid_times(fetched_times:list):
+    min_time = fetched_times[0][6]
+    formatted_times = []
+    for row in fetched_times:
+        time = (row[6]) - (min_time)
+        user = row[4]
+        flair = row[5]
+        bossid = row[0]
+        commentid = row[2]
+        
+        body = clean_attack_body(row[3])
+        weap_name, weap_dmg = return_weapon(body)
+        attk_type = extract_by_index(body,["xp"],[0])
+        total_dmg = extract_by_index(body,["total"],[0])
+        hp_left = extract_by_index(body,["BossHP"],[0])
+
+        formatted_times.append((bossid,commentid,time,user,flair,attk_type,total_dmg,weap_name,hp_left))
+            
+    return formatted_times
+
+# MODIFIES: database file
+# EFFECT: Exports formatted raidtimes to db
+def export_raid_times(database, formatted_times:list):
+    logging.info(f"Exporting raidtimes to {database}. . .")
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute("""CREATE TABLE IF NOT EXISTS raid_times(
+                        boss_id         TEXT,
+                        comment_id      TEXT UNIQUE, 
+                        time            TEXT, 
+                        user            TEXT,
+                        flair           TEXT,
+                        attk_type       TEXT,
+                        total_dmg       REAL,
+                        weap_name       TEXT,
+                        boss_hp_left    REAL
+                        )""")
+
+    try:
+        cursor.execute(f""" DELETE FROM raid_times WHERE boss_id ='{formatted_times[0][0]}' """)
+        for comment in formatted_times:
+            cursor.execute(f"""INSERT OR IGNORE INTO raid_times VALUES("{comment[0]}","{comment[1]}","{comment[2]}","{comment[3]}","{comment[4]}","{comment[5]}","{comment[6]}","{comment[7]}","{comment[8]}")""")
+        db.commit()
+        
+        logging.info(f"Finished exporting raidtimes to {database}")
+
+    except Exception as e:
+        logging.error(f"ERROR: failed to export raidtimes to database\n{type(e).__name__}: {e}")
+    
+    db.close()

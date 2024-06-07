@@ -34,7 +34,7 @@ class StinkyBot(commands.Bot):
                     await self.load_extension(f"cogs.{filename[:-3]}")
                     logger.info(f"Successfully loaded {filename}")
             except Exception as e:
-                print(f'Failed to load extension: {filename}\n {type(e).__name__}: {e}')
+                logger.error(f'Failed to load extension: {filename}\n {type(e).__name__}: {e}')
         
         await self.tree.sync()
 
@@ -68,7 +68,7 @@ async def reload(ctx):
                 await bot.reload_extension(f"cogs.{filename[:-3]}")
                 logger.info(f"Successfully reloaded {filename} for {ctx.guild.name}")
         except Exception as e:
-            print(f'Failed to reload extension for {ctx.guild.name}: {filename}\n{type(e).__name__}: {e}')
+            logger.error(f'Failed to reload extension for {ctx.guild.name}: {filename}\n{type(e).__name__}: {e}')
 
     await bot.tree.sync(guild=guild)
     await reply.edit(content=f"Sucessfully reloaded all commands for {ctx.guild.name}.")
