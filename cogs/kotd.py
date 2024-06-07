@@ -37,6 +37,7 @@ class KOTD(commands.Cog):
     @apc.describe(num_bosses="number of recent bosses to retrieve",boss_id="id of boss")
     async def update_boss(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
         boss_id = convert_link_to_id(boss_id)
+        num_so_far = 0
         # Update only 1 boss
         if(boss_id != None and num_bosses == 1):
             await interaction.response.send_message(f"Grabbing Boss. . .\nThis may take a minute. . .")
@@ -48,14 +49,19 @@ class KOTD(commands.Cog):
                     if msg:
                         await interaction.channel.send(f"Error in exporting {boss_id} to database.")
                     else:
-                        await interaction.channel.send(f"Successfully exported {boss_id} to database.")
-                        logging.info(f"Committed {boss_id} to database.")
+                        num_so_far += 1
+                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Successfully exported {boss_id} to database.")
+                        logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss_id} to database.")
 
         # Update Most Recent num_bosses
         else:
             await interaction.response.send_message(f"Grabbing Bosses. . .\nThis may take a minute. . .")
             bosses = await get_bosses(self.reddit, num_bosses, False)
             for boss in bosses:
+                if(boss_in_db(self.database,boss,"attack_data")):
+                    num_so_far += 1
+                    await interaction.channel.send(f"Already exists in database. Skipping {boss}. . .")
+                    continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
                 comments = await get_raw_botComments(self.reddit, boss)
                 msg = export_rawBotComments(self.database, comments)
                 export_attacks(self.database, boss)
@@ -63,8 +69,9 @@ class KOTD(commands.Cog):
                     if msg:
                         await interaction.channel.send(f"Error in exporting {boss} to database.")
                     else:
-                        await interaction.channel.send(f"Successfully exported {boss} to database.")
-                        logging.info(f"Committed {boss} to database.")
+                        num_so_far += 1
+                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Successfully exported {boss} to database.")
+                        logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss} to database.")
         
         await interaction.channel.send(f"Done updating.")
 
@@ -80,12 +87,11 @@ class KOTD(commands.Cog):
             return
 
         #Checks if the boss exists in the database yet.
-        in_db = boss_in_db(self.database, boss_id)
+        in_db = boss_in_db(self.database, boss_id,"raw_bot_comments")
         if not in_db:
             try:
                 comments = await get_raw_botComments(self.reddit, boss_id,200)
                 export_rawBotComments(self.database, comments)
-                export_attacks(self.database, boss_id)
 
             except Exception as e:
                 logging.error(f"ERROR: failed to add boss data to db\n{type(e).__name__}: {e}")
@@ -214,11 +220,11 @@ async def get_User(reddit:asyncpraw.Reddit, commentid:str):
     return user, flair, time
 
 # EFFECT: Returns true if boss exists in raw_bot_comment table of database.
-def boss_in_db(database, bossid:str):
+def boss_in_db(database, bossid:str, table:str):
     db = sqlite3.connect(database)
     cursor = db.cursor()
 
-    cursor.execute(f""" SELECT COUNT(*) FROM raw_bot_comments WHERE boss_id = '{bossid}' """)
+    cursor.execute(f""" SELECT COUNT(*) FROM {table} WHERE boss_id = '{bossid}' """)
     in_db = bool(cursor.fetchone()[0])
     db.close()
     return in_db
