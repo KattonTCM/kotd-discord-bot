@@ -1,8 +1,11 @@
 # Misc
 __pycache__
 
-# TOKEN Information
-#.env
+# Personal Information
+*.env
+
+# Any database information
+*.db*
 
 # Logging
 logs
