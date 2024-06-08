@@ -1,0 +1,268 @@
+0	🎆	☆Shard of Infinity☆	1	Unknown	1	1.0	1.0
+3	⚔️	Basic GreatSword	~3.0	Blessed	1	2.0	4.0
+4	⚔️	Basic Lance	~1.5	Cursed	1	1.0	2.0
+5	🏹	Basic Spear	~4.0	Synthetic	1	4.0	4.0
+6	🏹	Basic Crossbow	~2.0	Air	1	2.0	2.0
+7	🔮	Basic Fire Staff	~3.5	Sun	1	1.0	6.0
+8	🔮	Basic Water Wand	~2.0	Moon	1	1.0	3.0
+9	⚔️	Wooden Sword	~3.0	Earth	1	3.0	3.0
+10	🔮	High Priest's Sceptre Handle	~4.5	Blessed	10	3.0	6.0
+11	🔮	Mass Lambiguity	~5.0	Sun	10	4.0	6.0
+12	⚔️	Dwarf Bread	~3.5	Organic	10	3.0	4.0
+13	⚔️	Hat-trick of Hectic Halberds	~6.0	Synthetic	10	6.0	6.0
+14	🔮	Galadriel's Mirror	~2.0	Blessed	10	2.0	2.0
+15	⚔️	Dawnbringer	~5.0	Sun	15	1.0	9.0
+16	⚔️	The Homelite XL Chainsaw	~5.5	Synthetic	15	4.0	7.0
+17	🔮	Spear of Darkness	~5.5	Moon	15	1.0	10.0
+18	🔮	The Book of Names	~6.5	Cursed	15	5.0	8.0
+19	⚔️	Fenrir's Silver Folly	~2.0	Synthetic	15	1.0	3.0
+20	⚔️	The Iron Ruler	~7.0	Earth	20	5.0	9.0
+21	🔮	Collar at the Gates of Heck	~7.0	Fire	20	5.0	9.0
+22	🏹	Attack Moon	~8.5	Moon	25	1.0	16.0
+23	⚔️	Worldslayer	~7.0	Air	25	7.0	7.0
+24	⚔️	Blade of Grass	~4.0	Earth	25	4.0	4.0
+25	⚔️	Pitchfork of Twilight	~7.5	Moon	30	7.0	8.0
+26	⚔️	Electric Squid	~8.5	Water	35	7.0	10.0
+27	🏹	El-Bow	~7.0	Organic	35	5.0	9.0
+28	🔮	Saddle of Lightspeed	~10.0	Blessed	35	6.0	14.0
+29	⚔️	Shining Axe of Door-Breaking	~10.0	Organic	40	10.0	10.0
+30	🏹	The Spoon of Delightfulness	~15.0	Cursed	45	15.0	15.0
+31	🏹	Lava Trebuchet	~9.5	Air	45	6.0	13.0
+32	⚔️	Triple Wield Swords	~9.0	Air	45	6.0	12.0
+33	⚔️	The Tempmute Sword	~6.0	Blessed	45	3.0	9.0
+34	🏹	Hedgehog Cannonball	~6.0	Cursed	50	2.0	10.0
+35	⚔️	Mothers Wrath	~10.0	Blessed	50	5.0	15.0
+36	⚔️	Rat Chucks	~1.0	Cursed	50	1.0	1.0
+37	🏹	Red Paint	~7.5	Earth	55	5.0	10.0
+38	🏹	Golden Wallet	~7.5	Synthetic	55	4.0	11.0
+39	🏹	Trident of Tails	~10.5	Organic	55	3.0	18.0
+40	🔮	Weird Looking Fang	~4.5	Cursed	60	2.0	7.0
+41	🏹	Claws of the Dragon	~12.5	Earth	60	10.0	15.0
+42	🔮	Cat Eyes	~10.5	Moon	60	8.0	13.0
+43	🔮	Diadem of doornails	~9.5	Synthetic	70	4.0	15.0
+44	🔮	Fossilised Cake Slice	~6.5	Earth	70	3.0	10.0
+45	🏹	Combat Parasol	~5.5	Sun	70	3.0	8.0
+46	⚔️	Ruined Pickaxe	~15.0	Synthetic	80	10.0	20.0
+47	🏹	Ashen fish hook	~15.0	Fire	80	10.0	20.0
+48	🔮	Lifespoon	~15.0	Organic	80	10.0	20.0
+56	🔮	Oopsie Daisy	~10.0	Water	1	10.0	10.0
+400	⚔️	Box of Matches	~1.0	Fire	1	1.0	1.0
+401	⚔️	Dismembered Arm	~1.0	Organic	1	1.0	1.0
+402	⚔️	Jar of Dirt	~1.0	Earth	1	1.0	1.0
+403	🏹	Holy Water	~1.0	Blessed	1	1.0	1.0
+404	🏹	Barrage of Insults	~1.0	Cursed	1	1.0	1.0
+405	🏹	Water Balloon	~1.0	Water	1	1.0	1.0
+406	🏹	Moon Rocks	~1.0	Moon	1	1.0	1.0
+407	🔮	Hacking Tool	~1.0	Synthetic	1	1.0	1.0
+408	🔮	Ornamental Fan	~1.0	Air	1	1.0	1.0
+409	🔮	Magnifying Glass	~1.0	Sun	1	1.0	1.0
+540	⚔️	☆Dusty ol' lightsaber☆	~10.5	Sun	1	7.0	14.0
+541	🏹	☆Somewhat accurate blaster☆	~10.5	Sun	1	7.0	14.0
+542	🔮	☆That janky force☆	~10.5	Sun	1	7.0	14.0
+1000	🎆	☆The Randomizer☆	~15.0	Unknown	1	7.0	23.0
+2001	⚔️	Rat on a Pear Stick	~1.0	Organic	1	1.0	1.0
+2002	⚔️	Two French Men	~2.0	Cursed	1	2.0	2.0
+2003	🔮	Three Doors Kicked	~3.0	Earth	1	3.0	3.0
+2004	🔮	Four Golden Coins	~4.0	Synthetic	1	4.0	4.0
+2005	🏹	Five Fanatical Followers	~5.0	Organic	1	5.0	5.0
+2006	🏹	Six Geese Slaying	~6.0	Sun	1	5.0	7.0
+2007	🔮	Seven Swans A-Swearing	~7.0	Earth	1	6.0	8.0
+2008	⚔️	Eight Flames Dancing	~8.0	Fire	1	7.0	9.0
+2009	🏹	Nine Maids Coding	~9.0	Blessed	1	8.0	10.0
+2010	🏹	Ten Bugs Fixoed	~10.0	Air	1	9.0	11.0
+2011	⚔️	Eleven Helpers Helping	~11.0	Cursed	1	10.0	12.0
+2012	🔮	☆Twelve Mystical Fruits☆	~12.0	Organic	1	11.0	13.0
+2013	🔮	☆any% speedrun☆	~1.0	Cursed	1	1.0	1.0
+2014	🔮	☆A fragment from another world☆	~1.0	Organic	1	1.0	1.0
+2015	⚔️	Bingo Bludgeoner	~5.0	Water	1	5.0	5.0
+2016	🔮	Bingo Bewitcher	~5.0	Water	1	5.0	5.0
+2017	🏹	Bingo Ball	~5.0	Water	1	5.0	5.0
+2018	🔮	Chemical X	~5.0	Water	1	5.0	5.0
+2019	🔮	Dads Choco Spaghetti Code	~14.0	Fire	1	13.0	15.0
+2020	⚔️	Magical Girl Maid Outfit	~14.0	Water	1	13.0	15.0
+2021	🏹	Zoruda's Love Bug	~14.0	Organic	1	13.0	15.0
+2022	🏹	☆A Slice of π Legendary w/ Star Magic☆	~8.5	Cursed	1	3.0	14.0
+2023	⚔️	Mourtuorum	~8.5	Cursed	1	6.0	11.0
+2024	🏹	☆place holder☆	1	Earth	1	1.0	1.0
+2025	⚔️	☆Thorny Rose Bouquet☆	~14.0	Organic	1	13.0	15.0
+2026	🏹	☆Mother's Advice☆	~14.0	Organic	1	13.0	15.0
+2027	🔮	☆Orb of Life☆	~14.0	Organic	1	13.0	15.0
+2028	⚔️	Remote explosive	-20	Moon	1	-20.0	-20.0
+2029	⚔️	☆R.A.T. on a Stick☆	11	Earth	1	11.0	11.0
+2030	🏹	☆B.A.T. on a String☆	11	Blessed	1	11.0	11.0
+2031	🔮	☆C.A.T. Badge on a Lapel☆	11	Air	1	11.0	11.0
+2032	🏹	Pickled Artisnal Turnip	~4.0	Earth	1	3.0	5.0
+2033	🔮	Deliriously Amazing Toad	~4.0	Blessed	1	3.0	5.0
+2034	⚔️	Ridiculously Adorable Trout	~4.0	Blessed	1	3.0	5.0
+2036	🏹	Gibbucks	~1.5	Blessed	1	1.0	3.0
+2037	⚔️	Ultra Hammer	~15.0	Earth	1	10.0	20.0
+2038	🏹	Ultra Boots	~15.0	Water	1	10.0	20.0
+2039	🔮	Fire Flower	~15.0	Fire	1	10.0	20.0
+2222	🔮	☆Flower crown of Zoruda☆	~2.0	Blessed	1	2.0	2.0
+3000	🔮	I led 20 raids in April and all I got was this lousy orb	~8.0	Air	1	6.0	10.0
+3001	⚔️	I led 20 raids in April and all I got was this lousy whip	~8.0	Air	1	6.0	10.0
+3002	🏹	I led 20 raids in April and all I got was this lousy crossbow	~8.0	Air	1	6.0	10.0
+3003	⚔️	☆I led 20 raids in May and all I got was this lousy dagger☆	~8.0	Synthetic	1	6.0	10.0
+3004	🏹	☆I led 20 raids in May and all I got was this lousy slingshot☆	~8.0	Synthetic	1	6.0	10.0
+3005	🔮	☆I led 20 raids in May and all I got was this lousy wand☆	~8.0	Synthetic	1	6.0	10.0
+3006	⚔️	☆I lead 20 raids in June and all I got was this lousy knife☆	~8.0	Water	1	6.0	10.0
+3007	🏹	☆I led 20 raids in June and all I got was this lousy pea shooter☆	~8.0	Water	1	6.0	10.0
+3008	🔮	☆I led 20 raids in June and all I got was this lousy gemstone☆	~8.0	Water	1	6.0	10.0
+3009	⚔️	☆I lead 20 raids in July and all I got was this nail file☆	~8.0	Cursed	1	6.0	10.0
+3010	🏹	☆I lead 20 raids in July and all I got was this bubble gun☆	~8.0	Cursed	1	6.0	10.0
+3011	🔮	☆I lead 20 raids in July and all I got was this pouch of pixie dust☆	~8.0	Cursed	1	6.0	10.0
+3012	⚔️	☆I lead 20 raids in August and all I got was this carrot☆	~8.0	Earth	1	6.0	10.0
+3013	🏹	☆I lead 20 raids in August and all I got was this nut☆	~8.0	Earth	1	6.0	10.0
+3014	🔮	☆I lead 20 raids in August and all I got was this mushroom☆	~8.0	Earth	1	6.0	10.0
+3015	⚔️	☆I lead 20 raids in September and all I got was this lousy bat☆	~8.0	Sun	1	6.0	10.0
+3016	🏹	☆I lead 20 raids in September and all I got was this lousy rat☆	~8.0	Sun	1	6.0	10.0
+3017	🔮	☆I lead 20 raids in September and all I got was this lousy cat☆	~8.0	Sun	1	6.0	10.0
+3018	⚔️	☆I led 20 raids in October and all I got was this lousy toothpick☆	~8.0	Moon	1	6.0	10.0
+3019	🏹	☆I led 20 raids in October and all I got was this lousy rubber band ball☆	~8.0	Moon	1	6.0	10.0
+3020	🔮	☆I led 20 raids in October and all I got was this lousy breathmint☆	~8.0	Moon	1	6.0	10.0
+3021	⚔️	☆I led 20 raids in November and all I got was this lousy turkey☆	~8.0	Organic	1	6.0	10.0
+3022	🏹	☆I led 20 raids in November and all I got was these lousy mashed potatoes☆	~8.0	Organic	1	6.0	10.0
+3023	🔮	☆I led 20 raids in November and all I got was this lousy pumpkin pie☆	~8.0	Organic	1	6.0	10.0
+3024	🔮	☆I led 20 raids in December and all i got was this lousy spell book☆	8	Blessed	1	8.0	8.0
+3025	🏹	☆I led 20 raids in December and all I got was this lousy confetti cannon☆	8	Blessed	1	8.0	8.0
+3026	⚔️	☆I led 20 raids in December and all I got was this lousy candycane☆	8	Blessed	1	8.0	8.0
+4000	⚔️	SUPER KICK	~10.0	Blessed	1	10.0	10.0
+4001	🏹	Firey Flail of Failed Relationships	~9.0	Blessed	1	9.0	9.0
+4002	🔮	Expired Rubber in your Wallet	~8.0	Water	1	8.0	8.0
+4003	⚔️	Terrible Opening Line	~7.0	Fire	1	7.0	7.0
+4004	🏹	Lover's Lasso	~6.0	Water	1	6.0	6.0
+4005	🔮	Love Potion	~5.0	Air	1	5.0	5.0
+4006	🏹	Cupid's Badly Damaged Bow	~4.0	Fire	1	4.0	4.0
+4007	⚔️	Well Worn Fedora	~3.0	Sun	1	3.0	3.0
+4008	🔮	Twinkle in Your Eyes	~2.0	Organic	1	2.0	2.0
+4009	🏹	Reinforced Glove	~1.0	Blessed	1	1.0	1.0
+4010	⚔️	SUPER SLAM	~1.0	Cursed	1	1.0	1.0
+5000	🔮	☆Fart Staff☆	17	Earth	1	17.0	17.0
+5001	🔮	☆Vewwy Angewwy Widdle Fuwwy☆	12	Fire	1	12.0	12.0
+5002	⚔️	☆Wa Wa Wee Wa -Borat☆	16	Fire	1	16.0	16.0
+5003	⚔️	||The Game||	12	Fire	1	12.0	12.0
+5004	🏹	☆Sealed crate of Missiles☆	14	Moon	1	14.0	14.0
+5005	🏹	☆P.L.A.N.T. - Persistently Lonely and Needs Tendies☆	11	Water	1	11.0	11.0
+5007	⚔️	Semi-Pointy Stick of the Woefully Unprepared	17	Moon	1	17.0	17.0
+5008	⚔️	Herbalist's Shop of Horrors	14	Cursed	1	14.0	14.0
+5009	🏹	When The Moon Hits Your Eye Like A Big Pizza Pie Syc-A-Mor-E!!	17	Blessed	1	17.0	17.0
+5010	🔮	Stinky Bowl of Rain Water	10	Water	1	10.0	10.0
+5011	🔮	Glittery McDonald's Ball Pit	12	Synthetic	1	12.0	12.0
+5012	🔮	Illiteracy	10	Water	1	10.0	10.0
+5013	⚔️	In-Corvid-Gible	9	Cursed	1	9.0	9.0
+5014	⚔️	Baa Baa Sheep Shrek Have You Any Wool	9	Sun	1	9.0	9.0
+5015	🏹	Liz's Crotchety Old Hookers	6	Blessed	1	6.0	6.0
+5016	🔮	Snake Judge	5	Water	1	5.0	5.0
+5017	🔮	Box of Instant Friendship Loss	6	Air	1	6.0	6.0
+5018	🏹	Stale White Bread Loaf	5	Blessed	1	5.0	5.0
+5087	🏹	☆I am the bounty hunter☆	8	Cursed	1	8.0	8.0
+6640	⚔️	☆Rat on a Log☆	1	Cursed	1	1.0	1.0
+6641	🏹	☆Bag of Taytos' Chips☆	1	Air	1	1.0	1.0
+6642	🔮	☆Abracadaver☆	1	Organic	1	1.0	1.0
+6643	⚔️	☆wawawhacker☆	1	Synthetic	1	1.0	1.0
+6661	🔮	☆Crown of the Demons☆	1	Cursed	1	1.0	1.0
+6662	⚔️	☆Demon Claws☆	1	Cursed	1	1.0	1.0
+6663	🏹	☆Demon Tail☆	1	Cursed	1	1.0	1.0
+6664	🔮	☆Demon Wings☆	1	Cursed	1	1.0	1.0
+6900	🎆	☆Holy Moly Skipper Abuse☆	~12.0	Blessed	1	10.0	14.0
+6901	🎆	☆Spookie Dookie Skipper Abuse☆	~12.0	Cursed	1	10.0	14.0
+6902	🎆	☆Moon Moon Skipper Abuse☆	~12.0	Moon	1	10.0	14.0
+6903	🎆	☆Phyrexian Skipper Abuse☆	~12.0	Synthetic	1	10.0	14.0
+6904	🎆	☆We didn't start the Skipper Abuse☆	~12.0	Fire	1	10.0	14.0
+6905	🎆	☆Sunburnt Skipper Abuse☆	~12.0	Sun	1	10.0	14.0
+6906	🎆	☆Free Range Skipper Abuse☆	~12.0	Organic	1	10.0	14.0
+6907	🎆	☆Drippy Skipper Abuse☆	~12.0	Water	1	10.0	14.0
+6908	🎆	☆Category 5 Skipper Abuse☆	~12.0	Air	1	10.0	14.0
+6909	🎆	☆Pocket Sand Skipper Abuse☆	~12.0	Earth	1	10.0	14.0
+9000	⚔️	Lightbringer	12	Blessed	1	12.0	12.0
+9001	⚔️	Imelee	8	Water	1	8.0	8.0
+9002	🏹	CopyKat	12	Cursed	1	12.0	12.0
+9003	🔮	Rave Cannon	12	Air	1	12.0	12.0
+9004	⚔️	Kingslayer	12	Sun	1	12.0	12.0
+9005	⚔️	Soul Scythe	12	Cursed	1	12.0	12.0
+9006	🔮	Scuff	12	Cursed	1	12.0	12.0
+9007	⚔️	Vorpal Sword	12	Air	1	12.0	12.0
+9008	🏹	The Silver Arrow	12	Sun	1	12.0	12.0
+9009	🏹	The Lunar Bow	12	Moon	1	12.0	12.0
+9010	🏹	Master Chief's Battle Rifle	12	Sun	1	12.0	12.0
+9011	⚔️	Murder on the Dance Floor	12	Blessed	1	12.0	12.0
+9012	🔮	Lustrous Orb Rosé	12	Sun	1	12.0	12.0
+10310	⚔️	Tricky Bonk	~4.5	Air	1	3.0	6.0
+10311	🏹	Tricky Pew Pew	~4.5	Water	1	3.0	6.0
+10312	🔮	Tricky Zap Zap	~4.5	Blessed	1	3.0	6.0
+10313	⚔️	Treat Filled Hammer	~10.5	Moon	1	9.0	12.0
+10314	🏹	Treat Filled Blow-dart	~10.5	Synthetic	1	9.0	12.0
+10315	🔮	Treat Filled Magic Bean	~10.5	Earth	1	9.0	12.0
+12000	⚔️	The Jingle Bell Smock	1	Synthetic	1	1.0	1.0
+12001	🏹	A kiss under the Missile-toes	1	Fire	1	1.0	1.0
+12002	🔮	Fruitcake	1	Organic	1	1.0	1.0
+12003	⚔️	Silent Knight	1	Earth	1	1.0	1.0
+12004	🏹	Lump of Coal	1	Cursed	1	1.0	1.0
+12005	🔮	The Magic of Snootmas	1	Blessed	1	1.0	1.0
+12006	⚔️	Wrapping paper tube	1	Air	1	1.0	1.0
+12007	🏹	Christmas Star Topper	1	Sun	1	1.0	1.0
+12008	🔮	Milk and Cookies	1	Water	1	1.0	1.0
+12009	⚔️	The Bleak Midwinter	1	Moon	1	1.0	1.0
+12010	🏹	Gingerbread arrow	1	Synthetic	1	1.0	1.0
+12011	🔮	The Naughty List	1	Cursed	1	1.0	1.0
+12012	⚔️	The Nice List	1	Blessed	1	1.0	1.0
+12013	🏹	Christmas Tree Cannon	1	Organic	1	1.0	1.0
+12014	🔮	Santa's Sleighbells	1	Fire	1	1.0	1.0
+12015	⚔️	Gold	1	Earth	1	1.0	1.0
+12016	🏹	Frankincense	1	Air	1	1.0	1.0
+12017	🔮	Myrrh	1	Water	1	1.0	1.0
+12018	⚔️	Tinsel Wrapped Bat	1	Sun	1	1.0	1.0
+12019	🏹	Reindeer Hooves	1	Moon	1	1.0	1.0
+12020	🔮	Candy Cane Wand	1	Fire	1	1.0	1.0
+12021	⚔️	Yule Log	1	Earth	1	1.0	1.0
+12022	🏹	Santa's Little Helpers	1	Cursed	1	1.0	1.0
+12023	🔮	Christmas Themed Temporal Distortion	1	Air	1	1.0	1.0
+12024	⚔️	Snoot's Christmas Spirit	1	Sun	1	1.0	1.0
+500	⚔️	Earth nut	1	Earth	1	1	1
+501	🏹	Fire Nut	1	Fire	1	1	1
+502	🔮	Air Nut	1	Air	1	1	1
+503	🏹	Water Nut	1	Water	1	1	1
+504	⚔️	Organic Nut	1	Orange	1	1	1
+505	🔮	Synthetic Nut	1	Synthetic	1	1	1
+506	🏹	Blessed Nut	1	Blessed	1	1	1
+507	⚔️	Cursed Nut	1	Cursed	1	1	1
+508	🔮	Sun Nut	1	Sun	1	1	1
+509	⚔️	Moon Nut	1	Moon	1	1	1
+1001	🎆	☆Javelin of Friendship☆	~-15.0	Unknown	1	-15.0	-15.0
+2040	⚔️	Melted Ice Cream	1	Sun	1	1	1
+3027	⚔️	☆I led 20 raids in January and all I got was this lousy flamethrower☆	~8.0	Fire	1	8.0	8.0
+3028	🏹	☆I led 20 raids in January and all I got were these lousy fireworks☆	~8.0	Fire	1	8.0	8.0
+3029	🔮	☆I led 20 raids in January and all I got was this lousy fireball☆	~8.0	Fire	1	8.0	8.0
+3030	⚔️	☆I led 20 raids in February and all I got was this lousy icicle☆	~8.0	Water	1	8.0	8.0
+3031	🏹	☆I led 20 raids in February and all I got was this lousy snowblower☆	~8.0	Water	1	8.0	8.0
+3032	🔮	☆I led 20 raids in February and all I got was this lousy snowflake☆ ~8.0	~8.0	Water	1	8.0	8.0
+3033	⚔️	☆I led 20 raids in March and all I got was this lousy Flamin' Hot Cheeto☆	~8.0	Sun	1	8.0	8.0
+3034	🏹	☆I led 20 raids in March and all I got were these lousy wings of Icarus☆	~8.0	Sun	1	8.0	8.0
+3035	🔮	☆I led 20 raids in March and all I got was this lousy magic school bus☆	~8.0	Sun	1	8.0	8.0
+5019	⚔️	So Fatherless Even Mom Couldn't Bastardize It	5	Water	1	5	5
+5020	🏹	Stick in a Fish	4	Water	1	4	4
+5021	⚔️	Nothing in Life is Certain	2	Moon	1	2	2
+5022	🔮	Star's Duster	14	Moon	1	14	14
+5023	🔮	Wand of Moven't	10	Cursed	1	10	10
+5024	⚔️	Because I'm the GM and I say so	20	Blessed	1	20	20
+5025	⚔️	Moderately Adequate Mace	8	Air	1	8	8
+5026	⚔️	WOT ARE YOU DOING IN MAH BAND	7	Synthetic	1	7	7
+5027	🏹	The Calm Quiet Time Garden	5	Sun	1	5	5
+5028	🔮	Gronkle Me	14	Cursed	1	14	14
+5029	🔮	Off Brand Water Gun	12	Water	1	12	12
+5030	🔮	Cake with a voice recorder stuffed into the center	17	Cursed	1	17	17
+5031	🏹	Obsolete Game Cartridge	7	Blessed	1	7	7
+5032	🔮	POCKET GRAVEL	7	Earth	1	7	7
+5033	🔮	Egg Exploding in the Microwave	14	Water	1	14	14
+6665	⚔️	☆The Dutiful Farmers Scythe☆	1	Organic	1	1	1
+9013	⚔️	Tempest Nail	12	Air	1	12	12
+9014	🔮	Magical Nut	12	Water	1	12	12
+9015	🔮	Triple Trinitrotoluene Triangles	12	Earth	1	12	12
+9999	🎆	☆Mom Abuse☆	250	Air	1	250	250
+12900	🎆	☆Crystallized Moon Beam☆	~18.0	Moon	1	18.0	18.0
+12901	🏹	Striker's Mark	~4.0	Fire	1	4.0	4.0
+12902	🔮	Oracle	~5.0	Organic	1	5.0	5.0
+12903	⚔️	Blade of the Grave	~5.0	Synthetic	1	5.0	5.0
+12911	⚔️	Knightly Quickblade	~12.5	Water	1	12.5	12.5
+12912	🔮	Fairy Ocarina	~13.0	Cursed	1	13.0	13.0
+12913	🏹	Ghost-forged Bow	~13.5	Moon	1	13.5	13.5

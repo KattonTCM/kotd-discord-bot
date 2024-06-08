@@ -1,0 +1,268 @@
+ID: 0 - Shard of Infinity
+ID: 3 - Basic GreatSword
+ID: 4 - Basic Lance
+ID: 5 - Basic Spear
+ID: 6 - Basic Crossbow
+ID: 7 - Basic Fire Staff
+ID: 8 - Basic Water Wand
+ID: 9 - Wooden Sword
+ID: 10 - High Priest's Sceptre Handle
+ID: 11 - Mass Lambiguity
+ID: 12 - Dwarf Bread
+ID: 13 - Hat-trick of Hectic Halberds
+ID: 14 - Galadriel's Mirror
+ID: 15 - Dawnbringer
+ID: 16 - The Homelite XL Chainsaw
+ID: 17 - Spear of Darkness
+ID: 18 - The Book of Names
+ID: 19 - Fenrir's Silver Folly
+ID: 20 - The Iron Ruler
+ID: 21 - Collar at the Gates of Heck
+ID: 22 - Attack Moon
+ID: 23 - Worldslayer
+ID: 24 - Blade of Grass
+ID: 25 - Pitchfork of Twilight
+ID: 26 - Electric Squid
+ID: 27 - El-Bow
+ID: 28 - Saddle of Lightspeed
+ID: 29 - Shining Axe of Door-Breaking
+ID: 30 - The Spoon of Delightfulness
+ID: 31 - Lava Trebuchet
+ID: 32 - Triple Wield Swords
+ID: 33 - The Tempmute Sword
+ID: 34 - Hedgehog Cannonball
+ID: 35 - Mothers Wrath
+ID: 36 - Rat Chucks
+ID: 37 - Red Paint
+ID: 38 - Golden Wallet
+ID: 39 - Trident of Tails 
+ID: 40 - Weird Looking Fang
+ID: 41 - Claws of the Dragon
+ID: 42 - Cat Eyes
+ID: 43 - Diadem of doornails
+ID: 44 - Fossilised Cake Slice
+ID: 45 - Combat Parasol
+ID: 46 - Ruined Pickaxe
+ID: 47 - Ashen fish hook
+ID: 48 - Lifespoon
+ID: 56 - Oopsie daisy
+ID: 400 - Box of Matches
+ID: 401 - Dismembered Arm
+ID: 402 - Jar of Dirt
+ID: 403 - Holy Water
+ID: 404 - Barrage of Insults
+ID: 405 - Water Balloon
+ID: 406 - Moon Rocks
+ID: 407 - Hacking Tool
+ID: 408 - Ornamental Fan
+ID: 409 - Magnifying Glass
+ID: 500 - Earth nut
+ID: 501 - Fire Nut
+ID: 502 - Air Nut
+ID: 503 - Water Nut
+ID: 504 - Organic Nut
+ID: 505 - Synthetic Nut
+ID: 506 - Blessed Nut
+ID: 507 - Cursed Nut
+ID: 508 - Sun Nut
+ID: 509 - Moon Nut
+ID: 540 - Dusty ol' lightsaber
+ID: 541 - Somewhat accurate blaster
+ID: 542 - That janky force
+ID: 1000 - The Randomizer
+ID: 1001 - Javelin of Friendship
+ID: 2001 - Rat on a Pear Stick
+ID: 2002 - Two French Men
+ID: 2003 - Three Doors Kicked
+ID: 2004 - Four Golden Coins
+ID: 2005 - Five Fanatical Followers
+ID: 2006 - Six Geese Slaying
+ID: 2007 - Seven Swans A-Swearing
+ID: 2008 - Eight Flames Dancing
+ID: 2009 - Nine Maids Coding
+ID: 2010 - Ten Bugs Fixoed
+ID: 2011 - Eleven Helpers Helping
+ID: 2012 - Twelve Mystical Fruits
+ID: 2013 - any% speedrun
+ID: 2014 - A fragment from another world
+ID: 2015 - Bingo Bludgeoner
+ID: 2016 - Bingo Bewitcher
+ID: 2017 - Bingo Ball
+ID: 2018 - Chemical X
+ID: 2019 - Dads Choco Spaghetti Code
+ID: 2020 - Magical Girl Maid Outfit
+ID: 2021 - Zoruda's Love Bug
+ID: 2022 - A Slice of π Legendary w/ Star Magic
+ID: 2023 - Mourtuorum
+ID: 2024 - place holder
+ID: 2025 - Thorny Rose Bouquet
+ID: 2026 - Mother's Advice
+ID: 2027 - Orb of Life
+ID: 2028 - Remote explosive
+ID: 2029 - R.A.T. on a Stick
+ID: 2030 - B.A.T. on a String
+ID: 2031 - C.A.T. Badge on a Lapel
+ID: 2032 - Pickled Artisnal Turnip
+ID: 2033 - Deliriously Amazing Toad
+ID: 2034 - Ridiculously Adorable Trout
+ID: 2036 - Gibbucks
+ID: 2037 - Ultra Hammer
+ID: 2038 - Ultra Boots
+ID: 2039 - Fire Flower
+ID: 2040 - Melted Ice Cream
+ID: 2222 - Flower crown of Zoruda
+ID: 3000 - I led 20 raids in April and all I got was this lousy orb
+ID: 3001 - I led 20 raids in April and all I got was this lousy whip
+ID: 3002 - I led 20 raids in April and all I got was this lousy crossbow
+ID: 3003 - I led 20 raids in May and all I got was this lousy dagger
+ID: 3004 - I led 20 raids in May and all I got was this lousy slingshot
+ID: 3005 - I led 20 raids in May and all I got was this lousy wand
+ID: 3006 - I lead 20 raids in June and all I got was this lousy knife
+ID: 3007 - I led 20 raids in June and all I got was this lousy pea shooter
+ID: 3008 - I led 20 raids in June and all I got was this lousy gemstone
+ID: 3009 - I lead 20 raids in July and all I got was this nail file
+ID: 3010 - I lead 20 raids in July and all I got was this bubble gun
+ID: 3011 - I lead 20 raids in July and all I got was this pouch of pixie dust
+ID: 3012 - I lead 20 raids in August and all I got was this carrot
+ID: 3013 - I lead 20 raids in August and all I got was this nut
+ID: 3014 - I lead 20 raids in August and all I got was this mushroom
+ID: 3015 - I lead 20 raids in September and all I got was this lousy bat
+ID: 3016 - I lead 20 raids in September and all I got was this lousy rat
+ID: 3017 - I lead 20 raids in September and all I got was this lousy cat
+ID: 3018 - I led 20 raids in October and all I got was this lousy toothpick
+ID: 3019 - I led 20 raids in October and all I got was this lousy rubber band ball
+ID: 3020 - I led 20 raids in October and all I got was this lousy breathmint
+ID: 3021 - I led 20 raids in November and all I got was this lousy turkey
+ID: 3022 - I led 20 raids in November and all I got was these lousy mashed potatoes
+ID: 3023 - I led 20 raids in November and all I got was this lousy pumpkin pie
+ID: 3024 - I led 20 raids in December and all i got was this lousy spell book
+ID: 3025 - I led 20 raids in December and all I got was this lousy confetti cannon
+ID: 3026 - I led 20 raids in December and all I got was this lousy candycane
+ID: 3027 - I led 20 raids in January and all I got was this lousy flamethrower
+ID: 3028 - I led 20 raids in January and all I got were these lousy fireworks
+ID: 3029 - I led 20 raids in January and all I got was this lousy fireball
+ID: 3030 - I led 20 raids in February and all I got was this lousy icicle
+ID: 3031 - I led 20 raids in February and all I got was this lousy snowblower
+ID: 3032 - I led 20 raids in February and all I got was this lousy snowflake
+ID: 3033 - I led 20 raids in March and all I got was this lousy Flamin' Hot Cheeto
+ID: 3034 - I led 20 raids in March and all I got were these lousy wings of Icarus
+ID: 3035 - I led 20 raids in March and all I got was this lousy magic school bus
+ID: 4000 - SUPER KICK
+ID: 4001 - Firey Flail of Failed Relationships
+ID: 4002 - Expired Rubber in your Wallet
+ID: 4003 - Terrible Opening Line
+ID: 4004 - Lover's Lasso
+ID: 4005 - Love Potion
+ID: 4006 - Cupid's Badly Damaged Bow
+ID: 4007 - Well Worn Fedora
+ID: 4008 - Twinkle in Your Eyes
+ID: 4009 - Reinforced Glove
+ID: 4010 - SUPER SLAM
+ID: 5000 - Fart Staff
+ID: 5001 - Vewwy Angewwy Widdle Fuwwy
+ID: 5002 - Wa Wa Wee Wa -Borat
+ID: 5003 - || The Game ||
+ID: 5004 - Sealed crate of Missiles
+ID: 5005 - P.L.A.N.T. - Persistently Lonely and Needs Tendies
+ID: 5007 - Semi-Pointy Stick of the Woefully Unprepared
+ID: 5008 - Herbalist's Shop of Horrors
+ID: 5009 - When The Moon Hits Your Eye Like A Big Pizza Pie Syc-A-Mor-E!!
+ID: 5010 - Stinky Bowl of Rain Water
+ID: 5011 - Glittery McDonald's Ball Pit
+ID: 5012 - Illiteracy
+ID: 5013 - In-Corvid-Gible
+ID: 5014 - Baa Baa Sheep Shrek Have You Any Wool
+ID: 5015 - Liz's Crotchety Old Hookers
+ID: 5016 - Snake Judge
+ID: 5017 - Box of Instant Friendship Loss
+ID: 5018 - Stale White Bread Loaf
+ID: 5019 - So Fatherless Even Mom Couldn't Bastardize It
+ID: 5020 - Stick in a Fish
+ID: 5021 - Nothing in Life is Certain
+ID: 5022 - Star's Duster
+ID: 5023 - Wand of Moven't
+ID: 5024 - Because I'm the GM and I say so
+ID: 5025 - Moderately Adequate Mace
+ID: 5026 - WOT ARE YOU DOING IN MAH BAND
+ID: 5027 - The Calm Quiet Time Garden
+ID: 5028 - Gronkle Me
+ID: 5029 - Off Brand Water Gun
+ID: 5030 - Cake with a voice recorder stuffed into the center
+ID: 5031 - Obsolete Game Cartridge
+ID: 5032 - POCKET GRAVEL
+ID: 5033 - Egg Exploding in the Microwave
+ID: 5087 - I am the bounty hunter
+ID: 6640 - Rat on a Log
+ID: 6641 - Bag of Taytos' Chips
+ID: 6642 - Abracadaver
+ID: 6643 - wawawhacker
+ID: 6661 - Crown of the Demons
+ID: 6662 - Demon Claws
+ID: 6663 - Demon Tail
+ID: 6664 - Demon Wings
+ID: 6665 - The Dutiful Farmers Scythe
+ID: 6900 - Holy Moly Skipper Abuse
+ID: 6901 - Spookie Dookie Skipper Abuse
+ID: 6902 - Moon Moon Skipper Abuse
+ID: 6903 - Phyrexian Skipper Abuse
+ID: 6904 - We didn't start the Skipper Abuse
+ID: 6905 - Sunburnt Skipper Abuse
+ID: 6906 - Free Range Skipper Abuse
+ID: 6907 - Drippy Skipper Abuse
+ID: 6908 - Category 5 Skipper Abuse
+ID: 6909 - Pocket Sand Skipper Abuse
+ID: 9000 - Lightbringer
+ID: 9001 - Imelee
+ID: 9002 - CopyKat
+ID: 9003 - Rave Cannon
+ID: 9004 - Kingslayer
+ID: 9005 - Soul Scythe
+ID: 9006 - Scuff
+ID: 9007 - Vorpal Sword
+ID: 9008 - The Silver Arrow
+ID: 9009 - The Lunar Bow
+ID: 9010 - Master Chief's Battle Rifle
+ID: 9011 - Murder on the Dance Floor
+ID: 9012 - Lustrous Orb Rosé
+ID: 9013 - Tempest Nail
+ID: 9014 - Magical Nut
+ID: 9015 - Triple Trinitrotoluene Triangles
+ID: 9999 - Mom Abuse
+ID: 10310 - Tricky Bonk
+ID: 10311 - Tricky Pew Pew
+ID: 10312 - Tricky Zap Zap
+ID: 10313 - Treat Filled Hammer
+ID: 10314 - Treat Filled Blow-dart
+ID: 10315 - Treat Filled Magic Bean
+ID: 12000 - The Jingle Bell Smock
+ID: 12001 - A kiss under the Missile-toes
+ID: 12002 - Fruitcake
+ID: 12003 - Silent Knight
+ID: 12004 - Lump of Coal
+ID: 12005 - The Magic of Snootmas
+ID: 12006 - Wrapping paper tube
+ID: 12007 - Christmas Star Topper
+ID: 12008 - Milk and Cookies
+ID: 12009 - The Bleak Midwinter
+ID: 12010 - Gingerbread arrow
+ID: 12011 - The Naughty List
+ID: 12012 - The Nice List
+ID: 12013 - Christmas Tree Cannon
+ID: 12014 - Santa's Sleighbells
+ID: 12015 - Gold
+ID: 12016 - Frankincense
+ID: 12017 - Myrrh
+ID: 12018 - Tinsel Wrapped Bat
+ID: 12019 - Reindeer Hooves
+ID: 12020 - Candy Cane Wand
+ID: 12021 - Yule Log
+ID: 12022 - Santa's Little Helpers
+ID: 12023 - Christmas Themed Temporal Distortion
+ID: 12024 - Snoot's Christmas Spirit
+ID: 12900 - Crystallized Moon Beam
+ID: 12901 - Striker's Mark
+ID: 12902 - Oracle
+ID: 12903 - Blade of the Grave
+ID: 12911 - Knightly Quickblade
+ID: 12912 - Fairy Ocarina
+ID: 12913 - Ghost-forged Bow

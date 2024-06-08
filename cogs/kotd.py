@@ -6,30 +6,35 @@ import os
 from dotenv import load_dotenv
 load_dotenv(".env")
 
+import typing
+
 import sqlite3
 import asyncpraw
-import asyncio
 import re
 import logging
-
+import numpy as np
 import settings
-
-def is_bot_owner(interaction:discord.Interation):
-    userid = int(interaction.user.id)
-    if userid == settings.KAT_ID or userid == settings.EEL_ID:
-        return True
-    return False
-
 
 class MyGroup(apc.Group):
         ...
+
+# Returns true is user is kat or eel
+def is_bot_owner(interaction:discord.Interaction):
+        userid = int(interaction.user.id)
+        if userid == settings.KAT_ID or userid == settings.EEL_ID:
+            return True
+        return False
+
+# Gets file path of string object in cog
+def get_local_object(file:str):
+    script_dir = os.path.abspath(os.path.dirname(__file__))
+    return os.path.join(script_dir,file)
 
 class KOTD(commands.Cog):
     def __init__(self, bot: commands.Bot, reddit:asyncpraw.Reddit):
         self.bot = bot
         self.reddit = reddit
-        script_dir = os.path.abspath(os.path.dirname(__file__))
-        self.database = os.path.join(script_dir, "kotd.db")
+        self.database = get_local_object("kotd.db")
         self.teams_color = {'Troll':3619903,
                   'Demon':12592402,
                   'Dragon':15277667,
@@ -38,12 +43,14 @@ class KOTD(commands.Cog):
                   'Undead':12294596,
                   'Plant':6881024,
                   'Slime':14021335}
+        
+        update_weapon_db_file(self.database)
 
     kotd = MyGroup(name='kotd',description='A set of commands regarding kotd.')
 
     # EFFECT: Updates the database (raw_bot_comments, attack_data)
     @kotd.command(name="update_database", description="Push kotd bot comments into local db.")
-    @apc.check(is_bot_owner())
+    @apc.check(is_bot_owner)
     @apc.describe(num_bosses="number of recent bosses to retrieve",boss_id="id of boss")
     async def update_boss(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
         boss_id = convert_link_to_id(boss_id)
@@ -70,7 +77,7 @@ class KOTD(commands.Cog):
             for boss in bosses:
                 if(boss_in_db(self.database,boss,"attack_data")):
                     num_so_far += 1
-                    await interaction.channel.send(f"Already exists in database. Skipping {boss}. . .")
+                    await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Already exists in database. Skipping {boss}. . .")
                     continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
                 comments = await get_raw_botComments(self.reddit, boss)
                 msg = export_rawBotComments(self.database, comments)
@@ -152,6 +159,46 @@ class KOTD(commands.Cog):
             logging.error(f"ERROR: failed to push raidtimes to discord\n{type(e).__name__}: {e}")
 
 
+    #EFFECT: Updates weapons database
+    @kotd.command(name="update_weapons",description="Updates weapon database")
+    @apc.check(is_bot_owner)
+    async def update_weapons(self, interaction:discord.Interaction):
+        update_weapon_db_attacks(self.database)
+        await interaction.response.send_message("Updated the weapons database!")
+
+    # EFFECT: Calculates average damage
+    @kotd.command(name="calc",description="Calculates damage done by a weapon")
+    @apc.describe(level="Your level as an int", weap_id="Weapon id", weakness="String of weaknesses",
+                  resist="String of resists",boss_type="Type of boss",bloodlust="Blusty?")
+    async def calc(self, interaction:discord.Interaction, 
+                   level:int,
+                   weap_id:int,
+                   weakness:str="none", 
+                   resist:str="none", 
+                   boss_type:typing.Literal["⚔️","🏹","🔮","none"]="none", 
+                   bloodlust:bool=False):
+        weapon = get_weapon_from_id(self.database, weap_id)
+        dmg = get_dmg(level, weapon, weakness, resist, boss_type, bloodlust)
+        emote = get_dmg_react(dmg)
+        await interaction.response.send_message(F"Your damage is {dmg} ({emote}).")
+    
+    # EFFECT: Returns a list of the best 5 weapons
+    @kotd.command(name="best_weap",description="Need a weapon suggestion?")
+    @apc.describe(melee_level="Melee levels",range_level="Range levels",mage_level="Mage levels",
+                  weakness="String of weaknesses",resist="String of resists",
+                  boss_type="Type of boss",ignore_levels="Ignore level requirements",
+                  ignore_events="Ignore non-regular shop weapons.")
+    async def best_weap(self, interaction:discord.Interaction,melee_level:int=1,range_level:int=1,mage_level:int=1,weakness:str="none",resist:str="none", 
+                   boss_type:typing.Literal["⚔️","🏹","🔮","none"]="none",
+                   ignore_levels:bool=False, ignore_events:bool=False):
+        weaps = get_best_weapon(self.database,melee_level,range_level,mage_level,weakness,resist,boss_type,ignore_events,ignore_levels)
+        summary = "**I reccommend that you use...**\n"
+        for weapon in weaps:
+            weapon = f"`ID: {weapon[0]}` | {weapon[3]}D {weapon[4]} {weapon[1]} {weapon[2]}\n"
+            summary += weapon
+        await interaction.response.send_message(summary)
+
+
 async def setup(bot):
     # Reddit Variales
     reddit = asyncpraw.Reddit(
@@ -185,7 +232,6 @@ def convert_link_to_id(reddit_link:str):
         return reddit_link[6]
     else:
         return reddit_link
-
 
 # EFFECT: Returns a list of bossids from r/kickopenthedoor
 async def get_bosses(reddit:asyncpraw.Reddit, limit:int, alive_bool=True):
@@ -609,3 +655,246 @@ def export_raid_times(database, formatted_times:list):
         logging.error(f"ERROR: failed to export raidtimes to database\n{type(e).__name__}: {e}")
     
     db.close()
+
+""" === Weapons === """
+
+# EFFECT: Returns tuple of (id, name) from file
+def get_weapon_id_name(filename:str):
+    file = open(filename,"r",encoding='utf-8')
+    weapons_list = []
+    for item in file:
+        item = item.lower()
+        item = item.split(" ")
+        weapon = " ".join(item[3:])
+        weapon = weapon.replace('\n',"")
+        weapons_list.append(tuple([item[1],weapon]))
+    file.close()
+    return weapons_list
+
+# EFFECT: Returns tuple of (id, type, name, dmg, element, min_level) from file
+def get_weapon_stats(filename:str):
+    file = open(filename,"r",encoding='utf-8')
+    weapons_list = []
+    for item in file:
+        item = item.lower()
+        item = item.split()
+        elmts = len(item)
+        weap_id = int(item[0])
+        weap_type = item[1]
+        dmg = item[elmts - 5]
+        dmg = float(dmg.replace("~",""))
+        element = item[elmts - 4]
+        level = int((item[elmts - 3]))
+        name = " ".join(item[2:elmts - 5])
+        name = name.replace("☆","")
+        min_dmg = float(item[elmts - 2])
+        max_dmg = float(item[elmts - 1])
+                
+        weapons_list.append(tuple([weap_id, weap_type,name,dmg,element,level,min_dmg,max_dmg]))
+    file.close()
+    return weapons_list
+
+# EFFECT: Commits weapons list to db
+def update_weapon_db_file(database,
+                     stats_file=get_local_object("kotd_weap_stats.txt"),
+                     info_file=get_local_object("kotd_items.txt")):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute(f"""DROP TABLE weapons""")
+    # Create table (if it doesn't exist)
+    cursor.execute(f""" CREATE TABLE IF NOT EXISTS weapons(
+                        id          INT UNIQUE,
+                        type        TEXT,
+                        name        TEXT, 
+                        dmg         REAL,
+                        element     TEXT,
+                        min_level   INT,
+                        min_dmg     REAL,
+                        max_dmg     REAL
+                        ) """)
+
+    stats = get_weapon_stats(stats_file)
+    for weapon in stats:
+        query = f""" INSERT OR REPLACE INTO weapons VALUES("{weapon[0]}","{weapon[1]}","{weapon[2]}","{weapon[3]}","{weapon[4]}","{weapon[5]}","{weapon[6]}","{weapon[7]}") """
+        cursor.execute(query)
+        db.commit()
+
+    db.close()
+
+# EFFECT: Updates the weapons db based on attacks db
+def update_weapon_db_attacks(database):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute("SELECT name FROM weapons")
+    weapon_names = cursor.fetchall()
+
+    for weapon in weapon_names:
+        weapon = weapon[0]
+        cursor.execute(f"""SELECT user FROM attack_data WHERE weap_name = "{weapon}" """)
+        name = cursor.fetchall()
+        if len(name) == 0:
+            continue
+        
+        cursor.execute(f"""SELECT MIN(weap_dmg) FROM attack_data WHERE weap_name = "{weapon}" """)
+        min_dmg = cursor.fetchone()[0]
+        cursor.execute(f"""SELECT MAX(weap_dmg) FROM attack_data WHERE weap_name = "{weapon}" """)
+        max_dmg = cursor.fetchone()[0]
+
+        cursor.execute(f"""SELECT min_dmg, max_dmg FROM weapons WHERE name = "{weapon}" """)
+        current = cursor.fetchone()
+        
+        if current[0] is None:
+            min_dmg = min_dmg if min_dmg < float(current[0]) else float(current[0])
+        if current[1] is None:
+            max_dmg = max_dmg if max_dmg > float(current[1]) else float(current[1])
+        
+        cursor.execute(f""" UPDATE weapons SET min_dmg = "{min_dmg}", max_dmg = "{max_dmg}" WHERE name = "{weapon}" """)
+        db.commit()
+
+    db.close()
+
+# EFFECT: Returns list weapons from db
+def get_weapon_list(database):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute(F"""SELECT DISTINCT id, name FROM weapons WHERE dmg IS NOT NULL""")
+    weapons = cursor.fetchall()
+    db.close()
+    weapon_list = []
+    for weapon in weapons:
+        weapon = (weapon[0],weapon[1])
+        weapon_list.append(weapon)
+
+    return (weapon_list)
+
+
+""" === Damage === """
+
+# EFFECT: Calculates average barehand damage
+def barehand_dmg(level:int):
+    lower = float(level * 0.1)
+    upper = -4.37 + 3.88 * np.log(1.32*(level + 0.61) + 0.64)
+    upper = lower if upper < lower else upper
+    avg_dmg = 3.5 + (lower + upper) / 2
+    return (avg_dmg)
+
+elements = ["curse","bless","fire","water","synthetic","organic","moon","sun","air","earth"]
+type_weak_noot_strong = [
+    ("⚔️","🏹","🔮"),
+    ("🔮","⚔️","🏹"),
+    ("🏹","🔮","⚔️")
+]
+
+# EFFECT: Returns the type that the boss is weak against.
+def get_strongtype(boss_type:str):
+    for matches in type_weak_noot_strong:
+        if boss_type == matches[1]:
+            return matches[0]
+    return "None"
+
+# EFFECT: Returns the type that the boss resists.
+def get_resisttype(boss_type:str):
+    for matches in type_weak_noot_strong:
+        if boss_type == matches[1]:
+            return matches[2]
+    return "None"
+
+# EFFECT: Get weapon from id
+def get_weapon_from_id(database, weap_id:int):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+
+    cursor.execute(f"""SELECT * FROM weapons WHERE id = {weap_id}""")
+    weapon = cursor.fetchone()
+    db.close()
+    return weapon
+
+# EFFECT: Calculates average weapon damage from boss
+def weapon_dmg(weapon, weakness:str="none", resist:str="none", boss_type:str="none"):
+    is_weak = True if weapon[4] in weakness else False
+    is_resist = True if weapon[4] in resist else False
+    is_type_strong = True if weapon[1] == get_strongtype(boss_type) else False
+    is_type_resist = True if weapon[1] == get_strongtype(boss_type) else False
+
+    multiplier = 1.0
+    if is_weak:
+        multiplier += (.1 + 1)/2
+    
+    if is_resist:
+        multiplier += (-.3 - .6)/2
+
+    if is_type_strong:
+        multiplier += 0.1
+
+    if is_type_resist:
+        multiplier -= 0.1
+    return (weapon[3] * multiplier)
+
+# EFFECT: Calculates damage
+def get_dmg(level:int, weapon, weakness="none", resist="none", boss_type:str="none", bloodlust=False):
+    multiplier = 2 if bloodlust else 1
+    damage = barehand_dmg(level) + weapon_dmg(weapon, weakness, resist, boss_type)
+    return round(multiplier * damage,1)
+
+# EFFECT: Returns appropiate emoji according to Gnome shenanigans
+def get_dmg_react(dmg):
+    emotes = ["0️⃣","1️⃣","2️⃣","3️⃣","4️⃣","5️⃣","6️⃣","7️⃣","8️⃣","9️⃣","🔟"]
+    if dmg <= 50.0:
+        dmg = int(dmg / 5)
+        return emotes[dmg]
+    elif dmg < 100.0:
+        dmg = int(dmg / 5)
+        dmg_one = dmg - 10
+        dmg_two = dmg - dmg_one
+        dmg_one = emotes[dmg_one]
+        dmg_two = emotes[dmg_two]
+        return " ".join([dmg_two,dmg_one])
+
+# EFFECT: Returns a list of some of the best weapons specifically for you.
+def get_best_weapon(database,melee_level:int=1,range_level:int=1,mage_level:int=1,
+                    weakness="none",resist="none",boss_type:str="none",ignore_events:bool=False,ignore_levels:bool=False):
+    db = sqlite3.connect(database)
+    cursor = db.cursor()
+    cursor.execute(f""" CREATE TABLE IF NOT EXISTS best_weap(
+                        id          INT UNIQUE,
+                        type        TEXT,
+                        name        TEXT, 
+                        dmg         REAL,
+                        element     TEXT
+                    )""")
+    
+    cursor.execute(f"SELECT * FROM weapons WHERE dmg IS NOT NULL")
+    weapons_list = cursor.fetchall()
+    for weapon in weapons_list:
+        if(weapon[1] == None):
+            continue
+        if(weapon[1] == '🎆'):
+            continue
+        weap_id = int(weapon[0])
+        if (weap_id >= 5000 and weap_id < 6000) or (weap_id >= 9000 and weap_id < 10000):
+            continue
+        # Check weapon range
+        if ignore_events:
+            if weap_id < 3 or weap_id > 48:
+                continue
+
+        level = max(melee_level,range_level,mage_level)
+        level = melee_level if weapon[1] == '⚔️' else level
+        level = range_level if weapon[1] == '🏹' else level
+        level = mage_level if weapon[1] == '🔮' else level
+        if not ignore_levels:
+            if int(weapon[5]) > level:
+                continue
+        
+        dmg = get_dmg(level,weapon,weakness,resist,boss_type)
+        query = f"""INSERT OR REPLACE INTO best_weap VALUES("{weapon[0]}","{weapon[1]}","{weapon[2]}","{dmg}","{weapon[4]}")"""
+        cursor.execute(query)
+    
+    cursor.execute(f"SELECT * FROM best_weap ORDER BY dmg DESC")
+    top_five = cursor.fetchmany(5)
+    cursor.execute("DROP TABLE best_weap")
+    db.close()
+    return top_five
