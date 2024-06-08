@@ -144,7 +144,7 @@ class KOTD(commands.Cog):
                 
                 hp = "" if row[8] is None else row[8]
 
-                field_value = f"""[{row[3]} ({row[4]})]({comment_link}): {row[2]}s {row[6]} {row[8]}\n{row[5]} {row[7]}"""
+                field_value = f"""[{row[3]} ({row[4]})]({comment_link}): {row[2]}s {row[6]} {row[8]}\n{row[5]} {row[7].title()}"""
                 field_value = field_value.replace("None","")
                 
                 if "-" in str(hp) or hp == 0:
@@ -195,7 +195,7 @@ class KOTD(commands.Cog):
         weapon = get_weapon_from_id(self.database, weap_id)
         dmg = get_dmg(level, weapon, weak, resist, boss_type, bloodlust)
         emote = get_dmg_react(dmg)
-        await interaction.response.send_message(F"Your damage is {dmg} ({emote}).")
+        await interaction.response.send_message(F"Your damage is about 🤏 {dmg} ({emote}).")
     
     # EFFECT: Returns a list of the best 5 weapons
     @kotd.command(name="best_weap",description="Need a weapon suggestion?")
@@ -212,7 +212,7 @@ class KOTD(commands.Cog):
         weaps = get_best_weapon(self.database,melee_level,range_level,mage_level,weakness,resist,boss_type,ignore_events,ignore_meleelevels,ignore_rangelevels,ignore_magelevels)
         summary = "**I reccommend that you use...**\n"
         for weapon in weaps:
-            weapon = f"`ID: {weapon[0]}` | {weapon[3]}D {weapon[4]} {weapon[1]} {weapon[2]}\n"
+            weapon = f"`ID: {weapon[0]}` | {weapon[3]}D {weapon[4].title()} {weapon[1]} {weapon[2].title()}\n"
             summary += weapon
         await interaction.response.send_message(summary)
 
