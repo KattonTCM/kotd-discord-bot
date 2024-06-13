@@ -176,9 +176,11 @@ class KOTD(commands.Cog):
         for boss in last_five_bosses:
             if count >= 5:
                 return bosses
+
             title = get_boss_title(self.database, boss)
-            bosses.append(apc.Choice(name=title,value=boss))
-            count += 1
+            if current in title:
+                bosses.append(apc.Choice(name=title,value=boss))
+                count += 1
         return bosses
 
     #EFFECT: Updates weapons database
@@ -381,7 +383,7 @@ def get_recent_bosses(database, num_bosses:int=0):
         return bosses
     return bosses[:num_bosses]
 
-def get_boss_title(database, bossid:str, like:str):
+def get_boss_title(database, bossid:str):
     db = sqlite3.connect(database)
     cursor = db.cursor()
     cursor.execute(f"""SELECT DISTINCT boss_title from raw_bot_comments WHERE boss_id = "{bossid}" """)
