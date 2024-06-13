@@ -1,10 +1,8 @@
 import discord
 from discord import app_commands as apc
-from discord.ext import commands
+from discord.ext import tasks, commands
 
 import os
-from dotenv import load_dotenv
-load_dotenv(".env")
 
 import typing
 
@@ -12,6 +10,7 @@ import sqlite3
 import asyncpraw
 import re
 import logging
+import pandas as pd
 import numpy as np
 import settings
 
@@ -44,6 +43,11 @@ class KOTD(commands.Cog):
                   'Plant':6881024,
                   'Slime':14021335}
         update_weapon_db_file(self.database)
+        self.update_attacks.start()
+    
+    def cog_unload(self):
+        self.update_attacks.cancel()
+        
     kotd = MyGroup(name='kotd',description='A set of commands regarding kotd.')
 
     # EFFECT: Updates the database (raw_bot_comments, attack_data)
@@ -106,7 +110,7 @@ class KOTD(commands.Cog):
         # Returns if the boss is alive.
         alive = await check_alive(self.reddit, boss_id)
         if(alive != 0):
-            interaction.channel.send_message("ERROR: Can't find raidtimes of an alive boss.")
+            await interaction.channel.send("ERROR: Can't find raidtimes of an alive boss. / Not a boss.")
             return
 
         #Checks if the boss exists in the database yet.
@@ -166,10 +170,15 @@ class KOTD(commands.Cog):
 
     @raidtimes.autocomplete("boss_id")
     async def raidtimes_autocomplete(self,interaction:discord.Interaction,current:str) -> typing.List[apc.Choice[str]]:
-        last_five_bosses = get_recent_bosses(self.database,5)
+        last_five_bosses = get_recent_bosses(self.database)
         bosses = []
+        count = 0
         for boss in last_five_bosses:
-            bosses.append(apc.Choice(name=get_boss_title(self.database, boss),value=boss))
+            if count >= 5:
+                return bosses
+            title = get_boss_title(self.database, boss)
+            bosses.append(apc.Choice(name=title,value=boss))
+            count += 1
         return bosses
 
     #EFFECT: Updates weapons database
@@ -212,9 +221,52 @@ class KOTD(commands.Cog):
         weaps = get_best_weapon(self.database,melee_level,range_level,mage_level,weakness,resist,boss_type,ignore_events,ignore_meleelevels,ignore_rangelevels,ignore_magelevels)
         summary = "**I reccommend that you use...**\n"
         for weapon in weaps:
-            weapon = f"`ID: {weapon[0]}` | {weapon[3]}D {weapon[4].title()} {weapon[1]} {weapon[2].title()}\n"
+            weapon = f"`ID: {weapon[0]}` | {weapon[3]}D {weapon[4]} {weapon[1]} {weapon[2]}\n"
             summary += weapon
         await interaction.response.send_message(summary)
+    
+    # EFFECT: Exports attack database to a .csv file
+    @kotd.command(name="export_attacks", description="Exports attacks into a .csv file")
+    @apc.describe(query="Query to of conditions for attack_data")
+    @apc.check(is_bot_owner)
+    async def export_attacks(self, interaction:discord.Interaction, query:str=""):
+        await interaction.response.send_message("Exporting attacks. . .\nGive me a second. . .")
+        export_attack_csv(self.database, query)
+        logging.info("Exported attack_data into kotd_attacks.csv.")
+        try:
+            await interaction.channel.send("Success!", file=discord.File(get_local_object("kotd_attacks.csv")))
+        except:
+            await interaction.channel.send("Success! Could not send file however. . .")
+    
+    # EFFECT: Updates the database with the last 40 bosses every hour
+    @tasks.loop(minutes=60)
+    async def update_attacks(self):
+        num_bosses = 40
+        num_so_far = 0
+        bosses = await get_bosses(self.reddit, num_bosses, False)
+        for boss in bosses:
+            alive = await check_alive(self.reddit, boss)
+            if alive:
+                num_so_far += 1
+                logging.info(f"[ {num_so_far}/{num_bosses} ] Boss is alive. Skipping {boss}. . .")
+                continue
+            if(boss_in_db(self.database,boss,"attack_data")):
+                num_so_far += 1
+                logging.info(f"[ {num_so_far}/{num_bosses} ] Already exists in database. Skipping {boss}. . .")
+                continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
+            comments = await get_raw_botComments(self.reddit, boss)
+            msg = export_rawBotComments(self.database, comments)
+            export_attacks(self.database, boss)
+            if msg:
+                logging.info(f"Error in exporting {boss} to database.")
+            else:
+                num_so_far += 1
+                logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss} to database.")
+    
+    @update_attacks.before_loop
+    async def before_update_attacks(self):
+        logging.info("Waiting. . .")
+        await self.bot.wait_until_ready()
 
 
 async def setup(bot):
@@ -316,7 +368,7 @@ def unique_bosses(database):
     return [ boss[0] for boss in bosses ]
 
 # EFFECT: Returns X recent bosses in the database
-def get_recent_bosses(database, num_bosses:int):
+def get_recent_bosses(database, num_bosses:int=0):
     db = sqlite3.connect(database)
     cursor = db.cursor()
     cursor.execute(f"""SELECT DISTINCT boss_id FROM attack_data ORDER BY unix DESC""")
@@ -325,9 +377,11 @@ def get_recent_bosses(database, num_bosses:int):
     if len(bosses) <= num_bosses:
         return
     bosses = [ boss[0] for boss in bosses ]
+    if num_bosses == 0:
+        return bosses
     return bosses[:num_bosses]
 
-def get_boss_title(database, bossid:str):
+def get_boss_title(database, bossid:str, like:str):
     db = sqlite3.connect(database)
     cursor = db.cursor()
     cursor.execute(f"""SELECT DISTINCT boss_title from raw_bot_comments WHERE boss_id = "{bossid}" """)
@@ -975,3 +1029,11 @@ def get_best_weapon(database,melee_level:int=1,range_level:int=1,mage_level:int=
     cursor.execute("DROP TABLE best_weap")
     db.close()
     return top_five
+
+""" === EXPORT DATABASE === """
+
+def export_attack_csv(database, query=""):
+    db = sqlite3.connect(database)
+    df = pd.read_sql_query(f"""SELECT * FROM attack_data {query}""", db)
+    df.to_csv(get_local_object("kotd_attacks.csv"))
+    db.close()

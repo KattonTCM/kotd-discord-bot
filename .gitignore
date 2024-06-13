@@ -8,6 +8,8 @@ praw.ini
 
 # Any database information
 *.db*
+*.csv
+*.txt
 
 # Logging
 logs

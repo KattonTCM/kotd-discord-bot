@@ -49,7 +49,7 @@ class StinkyBot(commands.Bot):
         await self.session.close()
 
     def run(self):
-        super().run(self.token,root_logger=True)
+        super().run(self.token,root_logger=True,reconnect=True)
 
 bot = StinkyBot()
 
