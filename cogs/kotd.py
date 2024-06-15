@@ -74,7 +74,8 @@ class KOTD(commands.Cog):
             if(boss_in_db(self.database,boss,"attack_data")):
                 if not silent:
                     await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Already exists in database. Skipping {boss}. . .")
-                continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
+                continue
+            
             comments = await get_raw_botComments(self.reddit, boss)
             msg = export_rawBotComments(self.database, comments)
             export_attacks(self.database, boss)
