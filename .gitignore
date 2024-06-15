@@ -5,6 +5,7 @@ __pycache__
 praw.ini
 *.env
 .env
+secret.py
 
 # Any database information
 *.db*

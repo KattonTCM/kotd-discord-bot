@@ -54,50 +54,36 @@ class KOTD(commands.Cog):
     @kotd.command(name="update_database", description="Push kotd bot comments into local db.")
     @apc.check(is_bot_owner)
     @apc.describe(num_bosses="number of recent bosses to retrieve",boss_id="id of boss")
-    async def update_boss(self, interaction: discord.Interaction, num_bosses: int, boss_id:str=None, silent:bool=False):
-        boss_id = convert_link_to_id(boss_id)
+    async def update_boss(self, interaction: discord.Interaction, num_bosses: int=20, boss_id:str=None, silent:bool=False):
         num_so_far = 0
-        # Update only 1 boss
-        if(boss_id != None and num_bosses == 1):
-            await interaction.response.send_message(f"Grabbing Boss. . .\nThis may take a minute. . .")
-            comments = await get_raw_botComments(self.reddit, boss_id)
-            msg = export_rawBotComments(self.database, comments)
-            export_attacks(self.database, boss_id)
 
-            if not silent:
-                    if msg:
-                        await interaction.channel.send(f"Error in exporting {boss_id} to database.")
-                    else:
-                        num_so_far += 1
-                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Successfully exported {boss_id} to database.")
-                        logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss_id} to database.")
-
-        # Update Most Recent num_bosses
-        else:
-            await interaction.response.send_message(f"Grabbing Bosses. . .\nThis may take a minute. . .")
-            bosses = await get_bosses(self.reddit, num_bosses, False)
-            for boss in bosses:
-                alive = await check_alive(self.reddit, boss)
-                if alive:
-                    num_so_far += 1
-                    if not silent:
-                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Boss is alive. Skipping {boss}. . .")
-                    continue
-                if(boss_in_db(self.database,boss,"attack_data")):
-                    num_so_far += 1
-                    if not silent:
-                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Already exists in database. Skipping {boss}. . .")
-                    continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
-                comments = await get_raw_botComments(self.reddit, boss)
-                msg = export_rawBotComments(self.database, comments)
-                export_attacks(self.database, boss)
+        await interaction.response.send_message(f"Grabbing Bosses. . .\nThis may take a minute. . .")
+        bosses = await get_bosses(self.reddit, num_bosses, False)
+        if(boss_id != None):
+            bosses = boss_id.split(" ")
+            bosses = [convert_link_to_id(bossid) for bossid in bosses]
+            num_bosses = len(bosses)
+        
+        for boss in bosses:
+            alive = await check_alive(self.reddit, boss)
+            num_so_far += 1
+            if alive:
                 if not silent:
-                    if msg:
-                        await interaction.channel.send(f"Error in exporting {boss} to database.")
-                    else:
-                        num_so_far += 1
-                        await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Successfully exported {boss} to database.")
-                        logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss} to database.")
+                    await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Boss is alive. Skipping {boss}. . .")
+                continue
+            if(boss_in_db(self.database,boss,"attack_data")):
+                if not silent:
+                    await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Already exists in database. Skipping {boss}. . .")
+                continue # Add boss manually if you're missing data. This is to prevent going over repeats in mass updates.
+            comments = await get_raw_botComments(self.reddit, boss)
+            msg = export_rawBotComments(self.database, comments)
+            export_attacks(self.database, boss)
+            if not silent:
+                if msg:
+                    await interaction.channel.send(f"Error in exporting {boss} to database.")
+                else:
+                    await interaction.channel.send(f"[ {num_so_far}/{num_bosses} ] Successfully exported {boss} to database.")
+                    logging.info(f"[ {num_so_far}/{num_bosses} ] Committed {boss} to database.")
         
         await interaction.channel.send(f"Done updating.")
 
