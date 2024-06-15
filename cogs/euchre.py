@@ -5,7 +5,7 @@ from discord.ext import commands
 from enum import Enum
 import random
 
-#import settings
+import settings
 
 # Returns true is user is kat or eel
 def is_bot_owner(interaction:discord.Interaction):
@@ -23,40 +23,85 @@ class GameRules(discord.ui.View):
     """
 
     def __init__(self):
-        super().__init__()
+        super().__init__(timeout=60)
         self.current_page = 0
+        self.first = self.children[0]
+        self.prev = self.children[1]
+        self.next = self.children[2]
+        self.last = self.children[3]
+        self.first.disabled = True
+        self.prev.disabled = True
+
+        """
+        Set up the pages for the Game Rules UI
+        """
 
         overview = discord.Embed(title="Overview",
-                      description="words")
-        overview.set_author(name="Euchre Rules")
+                      description="Euchre is a popular card game in Michigan.\n\n**The Objective**\nThe game is played with four players divided into teams of two. The main goal is to be the first team to reach a score (usually 10) by winning tricks.")
 
-        dealing = discord.Embed(title="Dealing",
-                      description="words")
-        dealing.set_author(name="Euchre Rules")
+        setup = discord.Embed(title="Setup",
+                      description="**The Deck**\nEuchre uses a special deck of 24 cards. It's made up of the 9, 10, Jack, Queen, King, and Ace of each suit.\n\n**The Dealer**\nThe initial dealer is chosen randomly. The dealer in the next round is the player to the dealer's left.\n\n**Dealing**\nEach player will receive five cards in  alternating batches of 3 and 2. Four cards will remain in the deck after dealing. The next card in the pack will be the upcard.")
 
         making_trump = discord.Embed(title="Making Trump",
-                      description="words")
-        making_trump.set_author(name="Euchre Rules")
+                      description="During this phase, the trump suit is determined.\n\n**Round One**\nThe suit of the *upcard* is used to propose a *trump* suit. Players can *order up* (select the suit of the upcard to be the trump suit) or *pass*, starting with the player on the dealer's left. If any player orders up, the upcard's suit becomes trump and the dealer can replace one of their own cards with the upcard.\n\n**Round Two**\nIf all players pass during the first round, there is a second round of *making*. In this round, the upcard's suit is rejected and cannot be ordered up. Instead, a player may *order up* any other. The dealer cannot pick up the upcard during this round.\nNote: If *making* reaches the dealer during the second round, *screw the dealer* is invoked and the dealer must order up a suit other than the rejected suit.")
 
         trick_taking = discord.Embed(title="Trick Taking",
-                      description="words")
-        trick_taking.set_author(name="Euchre Rules")
+                      description="Once trump has been determined, five *tricks* are played. For each trick, players take turns playing cards. The player who played the highest card *takes* the trick.\n\nDuring each trick, the player who plays first is called the *leader*. For the first trick, the player to the dealer's left leads.\n\nAt the beginning of each trick, the leader leads a card. Each player must *follow suit* if they are able. Otherwise, they can play any other card.\n\nA trick is won by the player who played the highest valued card. The winner of the trick leads the next one.")
 
         scoring = discord.Embed(title="Scoring",
-                      description="words")
-        scoring.set_author(name="Euchre Rules")
+                      description="The team that takes the majority of tricks receives points for that hand.\n\nIf the team that ordered up trump takes 3 or 4 tricks, they earn 1 point.\n\nIf the team that ordered up trump takes all 5 tricks, they earn 2 points. This is called a *march*.\n\nIf the team that did not order up takes 3, 4 or 5 tricks, they earn 2 points. This is called *euchred*.")
         
-        self.pages = [overview, dealing, making_trump, trick_taking, scoring]
-    
-    async def disable_buttons(self):
+        cardvalue = discord.Embed(title="Card Values",
+                      description="In this version of Euchre, cards are ordered by rank (A > K > Q > J > 10 > 9), with ties broken by suit (♦️>♣️>♥️>♠️).\n\n**Trump Suit**\nIf a *trump suit* is present, all trump cards are more valuable than non-trump cards. So, a 9 of a trump suit will beat an Ace of a non-trump suit. Additionally, two special cards take on a different value than normal.\n`Right Bower`: The Jack of the trump suit. This becomes the most valuable card in the game.\n`Left Bower`: The Jack of the same color suit as trump. This card's suit is considered trump. This becomes the second most valuable card in the game.\n\n**Led Suit**\nThe led suit is determined by the suit of the lead card. If present, all cards of the led suit are more valuable than all non-trump-suit, non-led-suit cards.\nNote: It is possible for the trump suit and led suit to be the same.")
+        
+        self.pages = [overview, setup, making_trump, trick_taking, scoring, cardvalue]
+
+        for embed in self.pages:
+            embed.set_author(name="Euchre Rules")
+            embed.set_footer(text=f"Page {1 + self.pages.index(embed)} / {len(self.pages)}")     
+     
+    async def on_timeout(self) -> None:
         for item in self.children:
             item.disabled = True
-        await self.message.edit(view=self)
-     
-    @discord.ui.button(label="FIRST", style=discord.ButtonStyle.primary)
-    async def prev(self, interaction:discord.Interaction, button: discord.ui.Button):
-        await interaction.response.edit_message()
+        await self.response.edit(view=self)
 
+    @discord.ui.button(label="FIRST", style=discord.ButtonStyle.primary)
+    async def first(self, interaction:discord.Interaction, button: discord.ui.Button):
+        self.current_page = 0
+        self.first.disabled = True
+        self.prev.disabled = True
+        self.next.disabled = False
+        self.last.disabled = False
+        await interaction.response.edit_message(view=self, embed=self.pages[self.current_page])
+    
+    @discord.ui.button(label="PREV", style=discord.ButtonStyle.primary)
+    async def prev(self, interaction:discord.Interaction, button: discord.ui.Button):
+        self.current_page -= 1
+        if self.current_page == 0:
+            self.first.disabled = True
+            self.prev.disabled = True
+        self.next.disabled = False
+        self.last.disabled = False
+        await interaction.response.edit_message(view=self, embed=self.pages[self.current_page])
+
+    @discord.ui.button(label="NEXT", style=discord.ButtonStyle.primary)
+    async def next(self, interaction:discord.Interaction, button: discord.ui.Button):
+        self.current_page += 1
+        if self.current_page == len(self.pages) - 1:
+            self.next.disabled = True
+            self.last.disabled = True
+        self.first.disabled = False
+        self.prev.disabled = False
+        await interaction.response.edit_message(view=self, embed=self.pages[self.current_page])
+    
+    @discord.ui.button(label="LAST", style=discord.ButtonStyle.primary)
+    async def last(self, interaction:discord.Interaction, button: discord.ui.Button):
+        self.current_page = len(self.pages) - 1
+        self.first.disabled = False
+        self.prev.disabled = False
+        self.next.disabled = True
+        self.last.disabled = True
+        await interaction.response.edit_message(view=self, embed=self.pages[self.current_page])
 
 class PlayHand(discord.ui.View):
     """
@@ -107,19 +152,24 @@ class PlayHand(discord.ui.View):
         await self.disable_buttons()
 
 class Euchre(commands.Cog):
+    """
+    Cog for Playing a Game of Euchre.
+    """
     def __init__(self, bot):
         self.bot = bot
 
     euchre = MyGroup(name='euchre',description='Commands relating to popular Michigan card game, Euchre.')
 
-    @euchre.command(name="game", description="Start a game of euchre?")
+    @euchre.command(name="rules", description="wtf is euchre?")
     @apc.check(is_bot_owner)
-    async def game(self, interaction:discord.Interaction):
-        view = PlayHand(1)
-        await interaction.response.send_message(content="Pretend it's your turn. What do you do?",view=view, ephemeral=True)
-        view.message = await interaction.original_response()
-        await view.wait()
-        print(view.played)
+    async def rules(self, interaction:discord.Interaction):
+        """
+        EFFECTS: Replies to interaction with embed of mini Euchre Rulebook.
+        Includes buttons to flip to a different page.
+        """
+        view = GameRules()
+        await interaction.response.send_message(embed=view.pages[0], view=view)
+        view.response = await interaction.original_response()
 
 async def setup(bot):
     await bot.add_cog(Euchre(bot))
