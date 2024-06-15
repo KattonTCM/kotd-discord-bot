@@ -217,6 +217,7 @@ class KOTD(commands.Cog):
     # EFFECT: Exports attack database to a .csv file
     @kotd.command(name="export_attacks", description="Exports attacks into a .csv file")
     @apc.describe(query="Query to of conditions for attack_data")
+    @apc.check(is_bot_owner)
     async def export_attacks(self, interaction:discord.Interaction, query:str=""):
         await interaction.response.send_message("Exporting attacks. . .\nGive me a second. . .")
         export_attack_csv(self.database, query)
