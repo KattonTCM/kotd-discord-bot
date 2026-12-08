@@ -1,0 +1,18 @@
+# Misc
+__pycache__
+test.py
+
+# Personal Information
+praw.ini
+*.env
+.env
+secret.py
+
+# Any database information
+*.db*
+*.csv
+*.txt
+
+# Logging
+logs
+*.log
